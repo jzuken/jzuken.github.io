@@ -75,7 +75,7 @@ social:
 analytics:
   provider               : "google" # false (default), "google", "google-universal", "custom"
   google:
-    tracking_id          :
+    tracking_id          : # GA4 measurement ID, e.g. "G-XXXXXXXXXX"; nothing is loaded while this is empty
 
 
 # Site Author
@@ -87,7 +87,7 @@ author:
   employer         :
   pubmed           :
   googlescholar    : "https://scholar.google.com/citations?user=kcbdyR4AAAAJ&hl=en"
-  email            : "timofey.bryksin[at]jetbrains.com"
+  email            : "timofey.bryksin@gmail.com"
   researchgate     : "https://www.researchgate.net/profile/Timofey-Bryksin-2"
   uri              :
   bitbucket        :

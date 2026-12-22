@@ -21,6 +21,6 @@ My general research interests include:
 * Tools for automated code analysis
 * Applications of machine learning methods in software engineering
 
-On this website, you can find the list of my [publications](https://jzuken.github.io/publications/), practical [tools](https://jzuken.github.io/tools/) developed under my supervision, my [academic and educational work](https://jzuken.github.io/academic_work/), as well as the recordings of my [talks](https://jzuken.github.io/talks/) at various conferences.
+On this website, you can find the list of my [publications](/publications/), practical [tools](/tools/) developed under my supervision, my [academic and educational work](/academic_work/), as well as the recordings of my [talks](/talks/) at various conferences.
 
-Feel free to [contact me](mailto:timofey.bryksin[at]jetbrains.com) if you want to collaborate!
+Feel free to [contact me](mailto:timofey.bryksin@gmail.com) if you want to collaborate!
