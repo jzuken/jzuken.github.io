@@ -1,0 +1,25 @@
+{% comment %}
+  The facts of a publication as tags: on the publication lists (one entry of
+  archive-single.html) and at the top of the publication's own page
+  (_layouts/single.html), so the two look the same.
+  Parameters: item (the publication); date=true for its month and year (on
+  its own page, where there is no year above it); key=true for the star of
+  a key paper (key: true in the front matter; key_label there overrides its
+  popup, "Key paper").
+  The venue is the bold part of `venue`, a few journals shortened.
+{% endcomment %}
+{%- assign publication_facts_item = include.item -%}
+{%- assign venue_name = publication_facts_item.venue | split: "<b>" | last | split: "</b>" | first -%}
+{%- case venue_name -%}
+  {%- when "Journal of Systems and Software" -%}{%- assign venue_name = "JSS" -%}
+  {%- when "Information and Software Technology" -%}{%- assign venue_name = "IST" -%}
+{%- endcase -%}
+<div class="archive__item-facts">
+  {% if include.date %}<span>{{ publication_facts_item.date | date: "%B %Y" }}</span>{% endif %}
+  {% if publication_facts_item.status == "thesis" %}<span>{{ publication_facts_item.degree }}</span>{% endif %}
+  <span class="archive__item-venue"><b>{{ venue_name }}</b>{% if publication_facts_item.level and publication_facts_item.status != "preprint" and publication_facts_item.status != "thesis" %} ({{ publication_facts_item.level }}){% endif %}</span>
+  {% if publication_facts_item.status == "accepted" %}<span>Accepted</span>{% endif %}
+  {% if publication_facts_item.status == "thesis" and publication_facts_item.advisor %}<span>Adv.: {{ publication_facts_item.advisor }}</span>{% endif %}
+  {% if publication_facts_item.language %}<span>In {{ publication_facts_item.language }}</span>{% endif %}
+  {% if include.key and publication_facts_item.key %}{% assign key_tip = publication_facts_item.key_label | default: "Key paper" %}{% include title-mark.html name="star" label=key_tip %}{% endif %}
+</div>

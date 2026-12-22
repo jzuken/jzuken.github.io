@@ -1,154 +1,112 @@
 {% include base_path %}
 
 {% if post.header.teaser %}
-{% capture teaser %}{{ post.header.teaser }}{% endcapture %}
+  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
 {% else %}
-{% assign teaser = site.teaser %}
+  {% assign teaser = site.teaser %}
 {% endif %}
 
 {% if post.id %}
-{% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
 {% else %}
-{% assign title = post.title %}
+  {% assign title = post.title %}
 {% endif %}
+{% assign key_tip = post.key_label | default: "Key paper" %}
 
 <div class="{{ include.type | default: "list" }}__item">
-<article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-  {% if include.type == "grid" and teaser %}
-  <div class="archive__item-teaser">
-    <img src=
-                 {% if teaser contains "://" %}
-    "{{ teaser }}"
-    {% else %}
-    "{{ teaser | prepend: "/images/" | prepend: base_path }}"
-    {% endif %}
-    alt="">
-  </div>
-  {% endif %}
-
-  {% if post.collection == 'publications' or post.collection == 'publicationsphysics' %}
-  {% if post.status == "preprint" %}
-  <h3 class="archive__item-title" itemprop="headline" style="line-height: 150%; margin-bottom:-18px">
-    {% if post.link %}
-    [{{ post.counter_id }}] <a href="{{ post.link }}" style="color:#992017;">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" style="color:#992017;" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-    {% else %}
-    [{{ post.counter_id }}] <a href="{{ base_path }}{{ post.url }}" style="color:#992017;" rel="permalink">{{ title }}</a> {% if post.language %}<span style="color:#888888;"> (in {{ post.language }})</span>{% endif %}
+  <article class="archive__item{% if post.key %} archive__item--key{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
+    {% if include.type == "grid" and teaser %}
+      <div class="archive__item-teaser">
+        <img src=
+          {% if teaser contains "://" %}
+            "{{ teaser }}"
+          {% else %}
+            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
+          {% endif %}
+          alt="">
+      </div>
     {% endif %}
 
-  </h3>
-  {% else %}
-  <h3 class="archive__item-title" itemprop="headline" style="line-height: 150%; margin-bottom:-18px;">
-    {% if post.link %}
-    [{{ post.counter_id }}] <a href="{{ post.link }}" style="color:#992017;">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+    {% if post.collection == 'publications' %}
+      {% assign id_kind = post.counter_id | slice: 0 %}
+      {% case id_kind %}
+        {% when "J" %}{% assign id_tip = "Journal paper" %}
+        {% when "C" %}{% assign id_tip = "Conference paper" %}
+        {% when "B" %}{% assign id_tip = "Book chapter" %}
+        {% when "P" %}{% assign id_tip = "Pre-print" %}
+        {% when "T" %}{% assign id_tip = "Thesis" %}
+        {% else %}{% assign id_tip = nil %}
+      {% endcase %}
+      {% if post.status == "preprint" %}
+      <h3 class="archive__item-title archive__item-title--entry" itemprop="headline">
+        {% if post.link %}
+        <span class="archive__item-id"{% if id_tip %} data-tip="{{ id_tip }}"{% endif %}>[{{ post.counter_id }}]</span> <a href="{{ post.link }}">{% if post.key %}{% include title-with-mark.html text=title name="star" label=key_tip %}{% else %}{{ title }}{% endif %}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+        {% else %}
+        <span class="archive__item-id"{% if id_tip %} data-tip="{{ id_tip }}"{% endif %}>[{{ post.counter_id }}]</span> <a href="{{ base_path }}{{ post.url }}" rel="permalink">{% if post.key %}{% include title-with-mark.html text=title name="star" label=key_tip %}{% else %}{{ title }}{% endif %}</a>
+        {% endif %}
+      </h3>
+      {% else %}
+      <h3 class="archive__item-title archive__item-title--entry" itemprop="headline">
+        {% if post.link %}
+        <span class="archive__item-id"{% if id_tip %} data-tip="{{ id_tip }}"{% endif %}>[{{ post.counter_id }}]</span> <a href="{{ post.link }}">{% if post.key %}{% include title-with-mark.html text=title name="star" label=key_tip %}{% else %}{{ title }}{% endif %}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+        {% else %}
+        <span class="archive__item-id"{% if id_tip %} data-tip="{{ id_tip }}"{% endif %}>[{{ post.counter_id }}]</span> <a href="{{ base_path }}{{ post.url }}" rel="permalink">{% if post.key %}{% include title-with-mark.html text=title name="star" label=key_tip %}{% else %}{{ title }}{% endif %}</a>
+        {% endif %}
+      </h3>
+      {% endif %}
     {% else %}
-    [{{ post.counter_id }}] <a href="{{ base_path }}{{ post.url }}" style="color:#992017;" rel="permalink">{{ title }}</a> {% if post.language %}<span style="color:#888888;"> (in {{ post.language }})</span>{% endif %}
+      <h3 class="archive__item-title archive__item-title--entry" itemprop="headline">
+        {% if post.link %}
+        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+        {% else %}
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+        {% endif %}
+      </h3>
+    {%endif %}
+    
+    {% if post.read_time %}
+      <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
 
-  </h3>
-  {% endif %}
-  {% else %}
-  <h3 class="archive__item-title" itemprop="headline" style="line-height: 150%; margin-bottom:-18px;">
-    {% if post.link %}
-    <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-    {% else %}
-    <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
-    {% endif %}
-  </h3>
-  {%endif %}
+        {% if post.collection == 'teaching' %}
+          <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%month, %Y" }} </p>
+        {% elsif post.collection == 'publications' %}
+          <p class="archive__item-meta">{{ post.authors }}</p>
+          {% comment %}
+            One row under the authors: where it was published (with its level) on
+            the left and the links on the right. On phones the links go to a second line.
+            Year-grouped lists omit the date by default; pass date=true to add it.
+          {% endcomment %}
+          <div class="archive__item-row">
+            {% include publication-facts.html item=post date=include.date %}
+            <div class="archive__item-links">
+              {% if post.paperurl %}<a class="btn--research" href="{{ post.paperurl }}">{% if post.status == "thesis" %}Text{% else %}Paper{% endif %}</a>{% endif %}
+              {% if post.pdf %}<a class="btn--research" href="{{ post.pdf }}">Pre-print</a>{% endif %}
+              {% if post.code %}<a class="btn--research" href="{{ post.code }}">Code</a>{% endif %}
+              {% if post.data %}<a class="btn--research" href="{{ post.data }}">Data</a>{% endif %}
+              {% if post.tool %}<a class="btn--research" href="{{ post.tool }}">Tool</a>{% endif %}
+              {% if post.video %}<a class="btn--research" href="{{ post.video }}">Video</a>{% endif %}
+              {% if post.slides %}<a class="btn--research" href="{{ post.slides }}">Slides</a>{% endif %}
+              {% if post.poster %}<a class="btn--research" href="{{ post.poster }}">Poster</a>{% endif %}
+            </div>
+          </div>
+          {% if post.award and post.award != "" %}
+          <p class="archive__item-award"><span class="site-award"><b>{{ post.award }}</b></span></p>
+          {% endif %}
+        {% elsif post.collection == 'tools' %}
 
-  {% if post.read_time %}
-  <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
-  {% endif %}
+          {% if post.tag %}
+          <p class="archive__item-meta">{{ post.tag }}</p>
+          {% endif %}
+          {% include artifact-links.html item=post %}
+          {% if post.award %}
+          <p class="archive__item-award"><span class="site-award"><b>{{ post.award }}</b></span></p>
+          {% endif %}
 
-  {% if post.collection == 'teaching' %}
-  <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%month, %Y" }} </p>
-  {% elsif post.collection == 'publications' or post.collection == 'publicationsphysics' %}
-  {% if post.status == "accepted" %}
-  <p style="padding-top:0; margin-bottom:9px;"> {{ post.authors }} <br>
-    <b>{{ post.date | default: "1900-01-01" | date: "%B, %Y" }}</b>. Accepted to {{ post.venue }}{% if post.level %} <span style="color:#888888;">({{ post.level }})</span>{% else %}{% endif %}. <span style="color:#ad7f00;"><b>{{ post.award }}</b></span></p>
-  {% elsif post.status == "preprint" %}
-  <p style="padding-top:0; margin-bottom:9px;"> {{ post.authors }} <br>
-    <b>{{ post.date | default: "1900-01-01" | date: "%B, %Y" }}</b>. Published on {{ post.venue }}.</p>
-  {% elsif post.status == "thesis" %}
-  <p style="padding-top:0; margin-bottom:9px;"> {{ post.authors }} <br>
-    <b>{{ post.date | default: "1900-01-01" | date: "%B, %Y" }}</b>. {{ post.degree }}, defended at {{ post.venue }} under {{ post.advisor }}.</p>
-  {% else %}
-  <p style="padding-top:0; margin-bottom:9px;"> {{ post.authors }} <br>
-    <b>{{ post.date | default: "1900-01-01" | date: "%B, %Y" }}</b>. Published in {{ post.venue }}{% if post.level %} <span style="color:#888888;">({{ post.level }})</span>{% else %}{% endif %}{% if post.j1 == 'true' %}, presented at {{ post.j1venue }} <span style="color:#888888;">({{ post.j1level }}).</span>{% else %}.{% endif %} <span style="color:#ad7f00;"><b>{{ post.award }}</b></span></p>
-  {% endif %}
+        {% elsif post.date %}
+         <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+        {% endif %}
 
-  {% if post.status == "preprint" %}
-  {% assign color = "btn--research" %}
-  {% else %}
-  {% assign color = "btn--research" %}
-  {% endif %}
 
-  {% if post.paperurl %}
-  {% if post.status == "thesis" %}
-  <a class="{{ color }}" href="{{ post.paperurl }}">Text</a>
-  {% else %}
-  <a class="{{ color }}" href="{{ post.paperurl }}">Paper</a>
-  {% endif %}
-  {% endif %}
-  {% if post.pdf %}
-  <a class="{{ color }}" href="{{ post.pdf }}">Pre-print</a>
-  {% endif %}
-  {% if post.data %}
-  <a class="{{ color }}" href="{{ post.data }}">Data</a>
-  {% endif %}
-  {% if post.tool %}
-  <a class="{{ color }}" href="{{ post.tool }}">Tool</a>
-  {% endif %}
-  {% if post.github %}
-  <a class="{{ color }}" href="{{ post.github }}">GitHub</a>
-  {% endif %}
-  {% if post.video %}
-  <a class="{{ color }}" href="{{ post.video }}">Video</a>
-  {% endif %}
-  {% elsif post.collection == 'tools' %}
-
-  {% if post.tag %}
-  <p style="padding-top:0; margin-bottom:9px;">{{ post.tag }}</p>
-  {% endif %}
-  {% if post.tool %}
-  <a class="btn--research" href="{{ post.tool }}">Tool</a>
-  {% endif %}
-  {% if post.video %}
-  <a class="btn--research" href="{{ post.video }}">Video</a>
-  {% endif %}
-  {% if post.paperurl %}
-  <a class="btn--research" href="{{ post.paperurl }}">Paper</a>
-  {% endif %}
-  {% if post.pdf %}
-  <a class="btn--research" href="{{ post.pdf }}">Paper pre-print</a>
-  {% endif %}
-  {% if post.data %}
-  <a class="btn--research" href="{{ post.data }}">Data</a>
-  {% endif %}
-  {% if post.github %}
-  <a class="btn--research" href="{{ post.github }}">GitHub</a>
-  {% endif %}
-  {% if post.award %}
-  <p style="padding-top:0; padding-bottom:0; margin-top:-2px;"><span style="color:#ad7f00;"><b>{{ post.award }}</b></span></p>
-  {% endif %}
-
-  {% elsif post.date %}
-  <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-  {% endif %}
-
-  <!--    {% if post.excerpt and site.read_more != 'enabled' %}-->
-  <!--    <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>-->
-  <!--    {% elsif post.excerpt and site.read_more == 'enabled' %}-->
-  <!--    <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>-->
-  <!--    {% endif %}-->
-
-  <!--    {% if post.citation and post.paperurl %}-->
-  <!--      <p>Recommended citation: {{ post.citation }} <a href="{{ post.paperurl }}"><u>{{ post.paperurl }}</u></a></p>-->
-  <!--    {% elsif post.citation %}-->
-  <!--      <p>Recommended citation: {{ post.citation }} </p>-->
-  <!--    {% elsif post.paperurl %}-->
-  <!--      <p>Download <a href=" {{ post.paperurl }} "><u>here</u></a></p>-->
-  <!--    {% endif %}-->
-
-</article>
+  </article>
 </div>

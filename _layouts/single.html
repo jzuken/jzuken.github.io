@@ -23,38 +23,38 @@ layout: default
     {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
     {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
 
+    {% if page.collection == 'publications' %}{% assign is_publication = true %}{% else %}{% assign is_publication = false %}{% endif %}
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
       <header>
-        {% if page.title %}<h1 class="page__title" itemprop="headline" style="line-height: 120%;">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}{% if page.language %}<span style="color:#888888;"> (in {{ page.language }})</span>{% endif %}</h1>{% endif %}
+        {% if page.title %}<h1 class="page__title" itemprop="headline" style="line-height: 120%;">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
         {% if page.read_time %}
         <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
         {% endif %}
         {% if page.modified %}
         <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
-        {% if page.collection == 'tools' %}
+        {% if page.collection == 'tools' or page.collection == 'datasets' %}
         {% if page.award %}
-        <p><span style="color:#ad7f00;"><b>{{ page.award }}</b></span></p>
+        <p><span class="site-award"><b>{{ page.award }}</b></span></p>
         {% endif %}
         {% endif %}
 
         {% if page.collection == 'teaching' %}
         <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.venue and page.date %}
-        {% if page.status == "accepted" %}
-        <p> {{ page.authors }} </p>
-        <p><b>{{ page.date | default: "1900-01-01" | date: "%B, %Y" }}</b>. Accepted to {{ page.venue }}{% if page.level %} <span style="color:#888888;">({{ page.level }})</span>{% else %}{% endif %}. <span style="color:#ad7f00;"><b>{{ page.award }}</b></span></p>
-        {% elsif page.status == "preprint" %}
-        <p> {{ page.authors }} </p>
-        <p><b>{{ page.date | default: "1900-01-01" | date: "%B, %Y" }}</b>. Published on {{ page.venue }}.</p>
-        {% elsif page.status == "thesis" %}
-        <p style="padding-top:0; margin-bottom:9px;"> {{ page.authors }} <br>
-          <b>{{ page.date | default: "1900-01-01" | date: "%B, %Y" }}</b>. {{ page.degree }}, defended at {{ page.venue }} under {{ page.advisor }}.</p>
-        {% else %}
-        <p> {{ page.authors }} </p>
-        <p><b>{{ page.date | default: "1900-01-01" | date: "%B, %Y" }}</b>. Published in {{ page.venue }}{% if page.level %} <span style="color:#888888;">({{ page.level }})</span>{% else %}{% endif %}{% if page.j1 == 'true' %}, presented at {{ page.j1venue }} <span style="color:#888888;">({{ page.j1level }}).</span>{% else %}.{% endif %} <span style="color:#ad7f00;"><b>{{ page.award }}</b></span></p>
-        {% endif %}
+        {% elsif is_publication and page.venue %}
+          {% comment %}
+            A publication: the authors, then the same tags as on the publication
+            lists (publication-facts.html), with the month and year added, the
+            star of a key paper, and the award under them.
+          {% endcomment %}
+          <p class="page__publication-authors">{{ page.authors }}</p>
+          <div class="archive__item-row page__publication-facts">
+            {% include publication-facts.html item=page date=true key=true %}
+          </div>
+          {% if page.award and page.award != "" %}
+          <p class="archive__item-award"><span class="site-award"><b>{{ page.award }}</b></span></p>
+          {% endif %}
         {% elsif page.date %}
         <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}
@@ -64,54 +64,45 @@ layout: default
         {{ page.abstract }}
         {% endif %}
 
-        {% if page.collection == 'publications' or page.collection == 'publicationsphysics' %}
-        {% if page.status == "preprint" %}
-        {% assign color = "btn--research" %}
-        {% else %}
-        {% assign color = "btn--research" %}
-        {% endif %}
+        {% if is_publication %}
+          {% if page.status == "preprint" %}
+          {% assign color = "btn--research" %}
+          {% else %}
+          {% assign color = "btn--research" %}
+          {% endif %}
 
-        {% if page.paperurl %}
-        {% if page.status == "thesis" %}
-        <a class="{{ color }}" href="{{ page.paperurl }}">Text</a>
-        {% else %}
-        <a class="{{ color }}" href="{{ page.paperurl }}">Paper</a>
-        {% endif %}
-        {% endif %}
-        {% if page.pdf %}
-        <a class="{{ color }}" href="{{ page.pdf }}">Pre-print</a>
-        {% endif %}
-        {% if page.data %}
-        <a class="{{ color }}" href="{{ page.data }}">Data</a>
-        {% endif %}
-        {% if page.tool %}
-        <a class="{{ color }}" href="{{ page.tool }}">Tool</a>
-        {% endif %}
-        {% if page.github %}
-        <a class="{{ color }}" href="{{ page.github }}">GitHub</a>
-        {% endif %}
-        {% if page.video %}
-        <a class="{{ color }}" href="{{ page.video }}">Video</a>
-        {% endif %}
-        {% elsif page.collection == 'tools' %}
-        {% if page.tool %}
-        <a class="btn--research" href="{{ page.tool }}">Tool</a>
-        {% endif %}
-        {% if page.video %}
-        <a class="btn--research" href="{{ page.video }}">Video</a>
-        {% endif %}
-        {% if page.paperurl %}
-        <a class="btn--research" href="{{ page.paperurl }}">Paper</a>
-        {% endif %}
-        {% if page.pdf %}
-        <a class="btn--research" href="{{ page.pdf }}">Paper pre-print</a>
-        {% endif %}
-        {% if page.data %}
-        <a class="btn--research" href="{{ page.data }}">Data</a>
-        {% endif %}
-        {% if page.github %}
-        <a class="btn--research" href="{{ page.github }}">GitHub</a>
-        {% endif %}
+          {% if page.paperurl %}
+          {% if page.status == "thesis" %}
+          <a class="{{ color }}" href="{{ page.paperurl }}">Text</a>
+          {% else %}
+          <a class="{{ color }}" href="{{ page.paperurl }}">Paper</a>
+          {% endif %}
+          {% endif %}
+          {% if page.pdf %}
+          <a class="{{ color }}" href="{{ page.pdf }}">Pre-print</a>
+          {% endif %}
+          {% if page.code %}
+          <a class="{{ color }}" href="{{ page.code }}">Code</a>
+          {% endif %}
+          {% if page.data %}
+          <a class="{{ color }}" href="{{ page.data }}">Data</a>
+          {% endif %}
+          {% if page.tool %}
+          <a class="{{ color }}" href="{{ page.tool }}">Tool</a>
+          {% endif %}
+          {% if page.video %}
+          <a class="{{ color }}" href="{{ page.video }}">Video</a>
+          {% endif %}
+          {% if page.slides %}
+          <a class="{{ color }}" href="{{ page.slides }}">Slides</a>
+          {% endif %}
+          {% if page.poster %}
+          <a class="{{ color }}" href="{{ page.poster }}">Poster</a>
+          {% endif %}
+        {% elsif page.collection == 'tools' or page.collection == 'datasets' %}
+          <div class="page__artifact-links">
+          {% include artifact-links.html item=page %}
+          </div>
         {% endif %}
       </header>
       {% endunless %}
@@ -121,16 +112,16 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
-      <!--      <footer class="page__meta">-->
-      <!--        {% if site.data.ui-text[site.locale].meta_label %}-->
-      <!--        <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>-->
-      <!--        {% endif %}-->
-      <!--        {% include page__taxonomy.html %}-->
-      <!--      </footer>-->
-
+      {% comment %} Publications and tools need no sharing buttons and no previous / next, only a link back to the whole list. {% endcomment %}
+      {% if is_publication %}
+      <nav class="section-nav" aria-label="All publications"><a href="{{ base_path }}/publications/">All publications</a></nav>
+      {% elsif page.collection == 'tools' %}
+      <nav class="section-nav" aria-label="All tools"><a href="{{ base_path }}/tools/">All tools</a></nav>
+      {% else %}
       {% if page.share %}{% include social-share.html %}{% endif %}
 
       {% include post_pagination.html %}
+      {% endif %}
     </div>
 
     {% if site.comments.provider and page.comments %}

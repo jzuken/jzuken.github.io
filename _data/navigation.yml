@@ -1,13 +1,17 @@
-# main links links
+# main links links; the icons are in _includes/highlight-icon.html
 main:
   - title: "Publications"
     url: /publications/
+    icon: papers
 
   - title: "Tools"
     url: /tools/
+    icon: code
 
   - title: "Academic work"
     url: /academic_work/
+    icon: teaching
 
   - title: "Talks"
     url: /talks/
+    icon: talk

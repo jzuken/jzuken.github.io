@@ -1,4 +1,65 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
 
+<script>
+  /* The pages are minified into one line, so these scripts use only block comments. */
+
+  /* Sticky header: tell the CSS how tall the header and the footer are,
+     and let the sidebar stick only if it fits in the window. */
+  (() => {
+    const root = document.documentElement;
+    const header = document.querySelector('.site-header');
+    const footer = document.querySelector('.page__footer');
+    const sidebar = document.querySelector('.sidebar.sticky');
+    const update = () => {
+      if (header) root.style.setProperty('--site-header-height', header.offsetHeight + 'px');
+      if (footer) root.style.setProperty('--site-footer-height', footer.offsetHeight + 'px');
+      if (sidebar) {
+        sidebar.classList.remove('sidebar--unstuck');
+        const top = parseFloat(getComputedStyle(sidebar).top) || 0;
+        sidebar.classList.toggle('sidebar--unstuck', sidebar.offsetHeight + top > window.innerHeight);
+      }
+    };
+    update();
+    addEventListener('resize', update);
+    document.fonts?.ready.then(update);
+    /* The theme's smooth-scroll plugin does not know about the sticky header; the browser does. */
+    if (window.jQuery) jQuery(() => jQuery('a').off('click.smoothscroll'));
+  })();
+
+  /* "To the top" in the footer: scroll up and put the keyboard focus back at the start of the page. */
+  document.querySelector('[data-scroll-top]')?.addEventListener('click', () => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    document.querySelector('.site-header__home')?.focus({ preventScroll: true });
+  });
+
+  /* Publication years on desktop: start each year level with the middle of
+     its first entry (the CSS reads --publication-year-offset). */
+  (() => {
+    const groups = document.querySelectorAll('.publication-year-group');
+    if (!groups.length) return;
+    const place = () => groups.forEach(group => {
+      const year = group.querySelector('.publication-year');
+      const entry = group.querySelector('.archive__item');
+      if (!year || !entry || getComputedStyle(group).display !== 'flex') {
+        group.style.removeProperty('--publication-year-offset');
+        return;
+      }
+      const box = entry.getBoundingClientRect();
+      const offset = box.top - group.getBoundingClientRect().top + (box.height - year.offsetHeight) / 2;
+      group.style.setProperty('--publication-year-offset', Math.max(0, Math.round(offset)) + 'px');
+    });
+    place();
+    addEventListener('load', place);
+    addEventListener('resize', place);
+    document.fonts?.ready.then(place);
+    if (window.ResizeObserver) {
+      const watch = new ResizeObserver(place);
+      groups.forEach(group => watch.observe(group.querySelector('.publication-year-items') || group));
+    }
+  })();
+</script>
+
+
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}

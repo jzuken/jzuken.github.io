@@ -1,0 +1,1089 @@
+/*
+ * The look of the site: a light blue and light gray color scale,
+ * the publication list, the header, the author card and the footer.
+ *
+ * All colors are the variables below; new pages should use them
+ * instead of defining their own.
+ */
+
+:root {
+  /* Surfaces, from lightest to darkest */
+  --site-page: #ffffff;         /* the page itself */
+  --site-tint: #f4f7fa;         /* header, footer, tiles */
+  --site-fill: #e8f0f6;         /* chips, tags, buttons */
+  --site-fill-strong: #d9e6f0;  /* hover and selected states */
+
+  /* Lines */
+  --site-line: #d5dfe7;         /* borders */
+
+  /* Text */
+  --site-ink: #262c32;
+  --site-ink-soft: #4d5862;     /* secondary text */
+  --site-muted: #5f6b76;        /* captions, counters, small print */
+
+  /* Accents */
+  --site-link: #1b699f;         /* links; the same blue as $info-color in _sass/_variables.scss */
+  --site-accent: #5b9bc8;       /* icons and focus outlines: a lighter blue, not for text */
+  --site-accent-strong: #1f5278;
+  --site-award: #8f6a00;        /* awards and distinctions */
+  --site-star: #d2a24a;         /* the star of a key paper */
+
+  --site-radius: 8px;
+}
+
+/* Secondary text: notes, venue ranks, languages. */
+.site-muted {
+  color: var(--site-muted);
+}
+
+/* Awards and distinctions next to a publication or a project. */
+.site-award {
+  color: var(--site-award);
+}
+
+/* A row of small links, e.g. jumps to the sections of a page. */
+.site-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1em 0 1.3em;
+}
+
+.site-chips a {
+  display: block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.25rem;
+  background: var(--site-fill);
+  color: var(--site-link);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-chips a:hover {
+  background: var(--site-fill-strong);
+}
+
+/* A row of small highlight tiles at the top of a page. */
+.site-highlights {
+  container: highlights / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.2rem 0;  /* as far from the page title as from what follows */
+}
+
+/* Four tiles in a row, two when there is not enough room, one on a phone:
+   never three with one left over. */
+.site-highlight {
+  box-sizing: border-box;
+  flex: 1 1 calc((100% - 3 * 0.75rem) / 4);
+  min-width: 0;
+}
+
+/* A highlight that is a number, e.g. citations: the whole tile is a link.
+   It looks like the other tiles and only darkens slightly on hover. */
+.site-highlight.site-highlight--stat {
+  color: var(--site-ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.archive a.site-highlight--stat,
+.archive a.site-highlight--stat:hover {
+  text-decoration: none;
+}
+
+a.site-highlight.site-highlight--stat:hover {
+  background: var(--site-fill);
+}
+
+/* The big number and its caption on one line, the caption centered against
+   the number. The line is exactly as tall as two lines of tile text, so the
+   tile is as high as its neighbors. */
+.site-highlight__stat {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: calc(2 * 1.35 * 0.92rem);  /* two lines of .site-highlight__text */
+}
+
+/* A large one-color line icon on the right, centered top to bottom;
+   the tile keeps room for it (see padding-right in .site-highlight). */
+.site-highlight__icon {
+  position: absolute;
+  top: 50%;
+  right: 0.8rem;
+  width: 2.7rem;
+  height: 2.7rem;
+  transform: translateY(-50%);
+  color: var(--site-accent);
+  opacity: 0.55;
+  stroke-width: 1.3;
+  pointer-events: none;
+}
+
+/* When the tiles are taller than two lines, keep the number centered
+   in the space under the label. */
+.site-highlight.site-highlight--stat {
+  display: flex;
+  flex-direction: column;
+  container: highlight-stat / inline-size;
+}
+
+.site-highlight--stat .site-highlight__stat {
+  flex: 1 0 auto;
+  height: auto;
+  min-height: calc(2 * 1.35 * 0.92rem);
+}
+
+.site-highlight__number {
+  display: block;
+  color: var(--site-link);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-highlight__stat .site-highlight__text {
+  white-space: nowrap;
+}
+
+@container highlights (max-width: 46rem) {
+  .site-highlight {
+    flex-basis: calc((100% - 0.75rem) / 2);
+  }
+}
+
+@container highlights (max-width: 23rem) {
+  .site-highlight {
+    flex-basis: 100%;
+  }
+
+  /* On a phone the number comes first. */
+  .site-highlight--stat {
+    order: -1;
+  }
+}
+
+/* Variant: six tiles in two rows of three, one column on a phone,
+   in the order they are written. */
+.site-highlights--three .site-highlight {
+  flex-basis: calc((100% - 2 * 0.75rem) / 3);
+}
+
+@container highlights (max-width: 34rem) {
+  .site-highlights--three .site-highlight {
+    flex-basis: 100%;
+  }
+
+  .site-highlights--three .site-highlight--stat {
+    order: 0;
+  }
+}
+
+.site-highlight {
+  position: relative;
+  padding: 0.75rem 4.1rem 0.75rem 0.95rem;  /* right: room for the icon */
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius);
+  background: var(--site-tint);
+}
+
+.site-highlight__label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--site-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-highlight__text {
+  display: block;
+  color: var(--site-ink);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+/* Desktop (three tiles in a row): a slightly larger icon, and the citations
+   number two lines tall with its caption in two lines beside it. */
+@container highlights (min-width: 34.01rem) {
+  .site-highlights--three .site-highlight {
+    padding-right: 4.8rem;
+  }
+
+  .site-highlights--three .site-highlight__icon {
+    right: 0.85rem;
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+
+  .site-highlights--three .site-highlight__stat {
+    gap: 0.7rem;
+  }
+
+  .site-highlights--three .site-highlight__number {
+    font-size: calc(2 * 1.35 * 0.92rem);  /* two lines of .site-highlight__text */
+  }
+
+  .site-highlights--three .site-highlight__stat .site-highlight__line {
+    display: block;
+  }
+
+  .site-highlights--three .site-highlight__comma {
+    display: none;
+  }
+}
+
+/* A citations tile too narrow for the number and its caption side by side
+   (e.g. three tiles in a row on a tablet): the caption goes under the
+   number, in one line. */
+@container highlight-stat (max-width: 11rem) {
+  .site-highlights--three .site-highlight__stat,
+  .site-highlight__stat {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .site-highlights--three .site-highlight__stat .site-highlight__line {
+    display: inline;
+  }
+
+  .site-highlights--three .site-highlight__comma {
+    display: inline;
+  }
+
+  .site-highlight__stat .site-highlight__text {
+    white-space: normal;
+  }
+}
+
+/* An award under the buttons of a tool: as far below the
+   buttons as the buttons are below the description (the buttons' own
+   bottom margin is 0.3em, so 0.2em more makes the same 9px). */
+.archive__item-award {
+  margin-top: 0.2em;
+}
+
+/* In a publication the award is the last line: below it, the same small
+   space as below the venue and the links, not a paragraph's margin. */
+.archive__item-row + .archive__item-award {
+  margin-bottom: 0.4rem;
+}
+
+/* Publication entries: the title a touch larger than the rest, its number
+   ([C43]) in regular weight. Under the authors, one row: the venue with its
+   level and the citations on the left, the links on the right; on phones the
+   links go to a second line. The venue tag is the size of a link button but
+   filled and without a border, so the two do not look alike. */
+.archive__item h3.archive__item-title--entry {
+  font-size: 1.08rem;
+}
+
+.archive__item-id {
+  font-weight: 400;
+}
+
+.archive__item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: -0.15rem 0 0.4rem;
+}
+
+.archive__item-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.65rem;
+  min-width: 0;
+}
+
+.archive__item-facts > span {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--site-fill);
+  color: var(--site-ink-soft);
+}
+
+/* A small popup on hover: what the ID's letter means. */
+.archive__item-id[data-tip],
+.title-mark[data-tip] {
+  position: relative;
+  cursor: help;
+}
+
+.archive__item-id[data-tip]:hover::after,
+.title-mark[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 5;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--site-ink);
+  color: var(--site-page);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.title-mark[data-tip]:hover::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* The star of a key paper among the tags (on a publication's own page):
+   just the star, without a chip around it. */
+.archive__item-facts > span.title-mark {
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-star);
+  font-size: 1.15em;
+}
+
+/* A publication's own page: the authors, the tags, the award, then the
+   abstract. */
+.page__publication-authors {
+  margin-bottom: 0.6rem;
+}
+
+.page__publication-facts {
+  margin: 0 0 1.3rem;
+}
+
+.page__publication-facts:has(+ .archive__item-award) {
+  margin-bottom: 0.4rem;
+}
+
+.page__publication-facts + .archive__item-award {
+  margin-bottom: 1.3rem;
+}
+
+/* The venue's name in bold, its level in gray. */
+.archive__item-facts > .archive__item-venue {
+  color: var(--site-muted);
+}
+
+.archive__item-venue b {
+  color: var(--site-ink);
+  font-weight: 700;
+}
+
+/* Inside a key paper the tile is already tinted: the tags step one shade up. */
+.archive__item--key .archive__item-facts > span {
+  background: var(--site-fill-strong);
+}
+
+.archive__item-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-left: auto;
+}
+
+.archive__item-links .btn--research {
+  margin: 0;
+}
+
+/* Tools: their main link comes first, tinted
+   like the highlight tiles, with a blue border. */
+.btn--research.btn--research-main {
+  border-color: var(--site-link);
+  background-color: var(--site-tint) !important;  /* the highlight tiles */
+  color: var(--site-link);
+}
+
+.btn--research.btn--research-main:hover {
+  background-color: var(--site-fill) !important;
+}
+
+/* A tool's own page: the buttons on their own line under the
+   description, whether or not the description is a paragraph. */
+.page__artifact-links {
+  margin-top: 0.8em;
+}
+
+/* Phones: the links on their own line; the lines of tags and links as far
+   apart as the authors are from the first tag. */
+@media (max-width: 600px) {
+  .archive__item-row,
+  .archive__item-facts,
+  .archive__item-links {
+    row-gap: 0.5625rem;
+  }
+
+  .archive__item-links {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+/* The publications by year (one section per year).
+   Desktop: the year is written sideways (bottom to top) in a narrow column
+   on the left, level with the middle of its first entry (a script in
+   scripts.html sets --publication-year-offset). A year with several entries
+   stays pinned while they are in view, on a thin line running along them;
+   a year with one entry just stays next to it. */
+.publication-year-group {
+  position: relative;
+}
+
+.publication-timeline .publication-year {
+  position: sticky;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.publication-timeline .publication-year span {
+  display: block;
+  background: var(--site-page);
+  color: var(--site-muted);
+  font-weight: 700;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 925px) {
+  .publication-year-group {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  /* The column: the year (1.6rem), then a gap with room for the key papers'
+     band, which reaches 1rem to the left of the text. */
+  .publication-timeline .publication-year {
+    flex: none;
+    top: calc(var(--site-header-height, 4.5rem) + 1rem);
+    width: 1.6rem;
+    margin-top: var(--publication-year-offset, 2rem);
+  }
+
+  .publication-year-items {
+    flex: 1;
+    min-width: 0;
+    margin-left: 1.4rem;
+  }
+
+  .publication-timeline .publication-year span {
+    padding: 0.4rem 0;
+    font-size: 1.15rem;
+    line-height: 1.6rem;
+    letter-spacing: 0.04em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .publication-timeline .publication-year-group--single .publication-year {
+    position: static;
+  }
+
+  /* The line runs down the middle of the year, from the year to the end of
+     its entries; the year, on the page color, sits on it. */
+  .publication-year-group:not(.publication-year-group--single)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--publication-year-offset, 2rem) + 1rem);
+    bottom: 0.4rem;
+    left: 0.8rem;
+    border-left: 1px solid var(--site-line);
+  }
+}
+
+/* Phones and tablets: a bar across the whole screen under the header, on
+   the page's own background; the next year's bar takes its place. */
+@media (max-width: 924px) {
+  .publication-timeline .publication-year {
+    top: var(--site-header-height, 3.5rem);
+    margin: 1.2em calc(50% - 50vw) 0;
+  }
+
+  .publication-timeline .publication-year span {
+    padding: 0.45rem 1rem;  /* the page's own side padding, so the year lines up with the text */
+    border-bottom: 1px solid var(--site-line);
+    color: var(--site-ink-soft);
+    font-size: 1.1rem;
+  }
+
+  .publication-year-group:first-child .publication-year {
+    margin-top: 0;
+  }
+}
+
+/* Key papers in the publication list (key: true in the front matter):
+   no frame, just a band of color behind the entry and a star after the
+   title. The text stays in line with all other entries; the band
+   reaches a little past it on desktop, and across the whole screen on
+   phones (box-shadow draws it without moving anything). */
+.archive__item--key {
+  margin-top: 2em;  /* the gap that the title's own top margin gives other entries */
+  padding: 0.8em 0 0.85em;
+  background: var(--site-tint);
+  box-shadow: -1rem 0 0 var(--site-tint), 1rem 0 0 var(--site-tint);
+}
+
+@media (max-width: 924px) {
+  .archive__item--key {
+    box-shadow: 0 0 0 100vmax var(--site-tint);
+    clip-path: inset(0 -100vmax);
+  }
+}
+
+.archive__item--key > .archive__item-title {
+  margin-top: 0;
+}
+
+/* A mark after a title instead of a text label (title-mark.html): a star
+   for a key paper. The word itself is in a
+   popup on hover and read out by screen readers. */
+.title-mark {
+  display: inline-block;
+  margin-left: 0.3em;
+  line-height: 1;
+  vertical-align: -0.13em;
+}
+
+/* The last word of a title and its mark, kept on one line. */
+.title-mark-glue {
+  white-space: nowrap;
+}
+
+/* As tall as the letters of the text around it. */
+.title-mark svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.title-mark--star {
+  color: var(--site-star);
+}
+
+/* ==========================================================================
+   Site header: the name on the left, the sections next to it.
+   ========================================================================== */
+
+.site-header {
+  background: var(--site-tint);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.site-header .site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75em 1em;
+}
+
+.site-header .site-header__inner::before,
+.site-header .site-header__inner::after {
+  display: none;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-header__home {
+  flex: 0 0 auto;
+  color: var(--site-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 2.4rem;
+  white-space: nowrap;
+}
+
+.site-header__home:hover {
+  color: var(--site-link);
+}
+
+.site-header__nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-header__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(0.65rem, 3vw - 1rem, 1.55rem);
+  margin: 0;
+  padding: 0 0.2rem;
+  list-style: none;
+}
+
+.site-header__nav li {
+  display: flex;
+  align-items: center;
+  height: 2.4rem;
+  margin: 0;
+}
+
+.site-header__nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--site-ink-soft);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-header__nav-icon {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--site-link);
+  opacity: 0.78;
+  stroke-width: 1.65;
+}
+
+.site-header__nav a:hover {
+  color: var(--site-link);
+}
+
+/* The current page, or the list it belongs to (see masthead.html). */
+.site-header__nav a[aria-current] {
+  border-bottom-color: var(--site-link);
+  color: var(--site-ink);
+}
+
+.site-header a:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+/* The header stays at the top of the window while the page scrolls.
+   --site-header-height is measured by a script in _includes/scripts.html. */
+.site-header.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+/* Jumps to a section (#…) stop below the header, not under it. */
+html {
+  scroll-padding-top: calc(var(--site-header-height, 4.5rem) + 1rem);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* The desktop sidebar sticks just below the header, at the same distance as
+   before scrolling, so it does not jump. If it is taller than the window, it
+   scrolls with the page instead, so its last links are never cut off. */
+@media (min-width: 925px) {
+  .sidebar.sticky {
+    top: calc(var(--site-header-height, 4.5rem) + 2em);
+  }
+
+  .sidebar.sticky.sidebar--unstuck {
+    position: static;
+  }
+}
+
+/* On phones the sections go under the name, in one row without icons. */
+@media (max-width: 600px) {
+  .site-header .site-header__inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0.45em 1em 0.35em;
+  }
+
+  .site-header__home {
+    flex-basis: 100%;
+    line-height: 1.9rem;
+  }
+
+  .site-header__nav {
+    flex-basis: 100%;
+  }
+
+  .site-header__nav ul {
+    column-gap: clamp(0.7rem, 4.5vw, 1.4rem);
+    padding: 0;
+  }
+
+  .site-header__nav li {
+    height: 2rem;
+  }
+
+  .site-header__nav-icon {
+    display: none;
+  }
+}
+
+/* Author card on desktop: avatar and name centered over the column. */
+@media (min-width: 925px) {
+  .sidebar .author__avatar img {
+    display: block;
+    margin: 0 auto;
+  }
+
+  .sidebar .author__name,
+  .sidebar .author__bio {
+    text-align: center;
+  }
+
+  .sidebar .author__name {
+    margin-bottom: 0.7rem;
+  }
+
+}
+
+/* The theme's script hides the profile links below 1025px, which was meant for
+   the old "Details" button; on desktop widths they should always be visible. */
+@media (min-width: 925px) {
+  .sidebar .author__urls {
+    display: block !important;
+  }
+}
+
+/* ==========================================================================
+   Author card on narrow screens: instead of a "Details" drop-down, the
+   contact and profile links are shown right away as a row of icons.
+   ========================================================================== */
+
+@media (max-width: 924px) {
+  /* The card starts as far below the header as the icons are below the photo. */
+  #main:has(> .sidebar) {
+    margin-top: 0.7rem;
+  }
+
+  .sidebar [itemtype$="Person"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 0.8rem;
+  }
+
+  .sidebar .author__avatar {
+    display: block;
+    width: 44px;
+  }
+
+  .sidebar .author__content {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .sidebar .author__bio {
+    margin: 0.3em 0 0;
+    color: var(--site-muted);
+  }
+
+  .sidebar .author__urls-wrapper {
+    display: block;
+    flex: 1 1 100%;
+  }
+
+  /* The theme's script hides this list on narrow screens; keep it visible.
+     One row of equal circles: they share the width of a phone screen and stop
+     growing at 2.3rem on wider screens. */
+  .sidebar .author__urls {
+    position: static;
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 2.3rem);
+    justify-content: start;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    z-index: auto;
+  }
+
+  .sidebar .author__urls::before,
+  .sidebar .author__urls::after,
+  .sidebar .author__urls li:not(:has(a)) {
+    display: none;
+  }
+
+  .sidebar .author__urls li {
+    position: relative;
+    aspect-ratio: 1;
+    min-width: 0;
+    margin: 0 !important;
+  }
+
+  /* Flex rather than grid: the hidden link text would otherwise take a grid row
+     of its own and push the icon up. */
+  .sidebar .author__urls a {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--site-fill);
+    color: var(--site-accent-strong);
+    font-size: 0;
+  }
+
+  .sidebar .author__urls a:hover {
+    background: var(--site-fill-strong);
+    text-decoration: none;
+  }
+
+  .sidebar .author__urls a i {
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+  }
+}
+
+/* ==========================================================================
+   Site footer: one line as tall as the header, in the same colors.
+   Profiles on the left, the credits in the middle, "To the top" on the
+   right.
+   ========================================================================== */
+
+/* The theme pins the footer to the bottom of the page (position: absolute)
+   and keeps a fixed 9em of room for it, which was made for the old, taller
+   footer. Keep exactly its height (measured by a script in scripts.html)
+   plus a small gap instead. */
+body:has(> .page__footer) {
+  padding-bottom: calc(var(--site-footer-height, 4.5rem) + 2em);
+}
+
+/* That 2em is the whole gap above the footer, the same as the gap between
+   the header and the page title or photo. So the content itself ends without
+   a bottom margin: neither the page's main block nor its last element
+   (scripts and styles at the end do not count). */
+#main > .archive:last-child {
+  margin-bottom: 0;
+}
+
+#main > .archive:last-child > :nth-last-child(1 of :not(script, style)),
+#main .page__content > :nth-last-child(1 of :not(script, style)),
+#main .page__inner-wrap > :nth-last-child(1 of :not(script, style)) {
+  margin-bottom: 0;
+}
+
+/* When the page ends with a list, its last item's own margin would show
+   through the list as extra room . */
+#main > .archive:last-child > :nth-last-child(1 of :not(script, style)) > li:last-child,
+#main .page__content > :nth-last-child(1 of :not(script, style)) > li:last-child {
+  margin-bottom: 0;
+}
+
+/* The same for the last entry of a list of publications or tools. */
+#main > .archive:last-child > .list__item:nth-last-child(1 of :not(script, style)) .archive__item > :last-child,
+#main > .archive:last-child > .publication-timeline:nth-last-child(1 of :not(script, style)) > .publication-year-group:last-child .list__item:last-child .archive__item > :last-child {
+  margin-bottom: 0;
+}
+
+/* On desktop, when the sidebar is longer than the page (a short
+   publication), the footer follows the sidebar: the same gap there, without the
+   theme's margin under it. On phones that margin parts the card from the page. */
+@media (min-width: 925px) {
+  #main > .sidebar,
+  #main > .sidebar .author__urls > li:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.page__footer {
+  background: var(--site-tint);
+  border-top: 1px solid var(--site-line);
+  color: var(--site-muted);
+}
+
+/* The footer line borrows the header's container (masthead__inner-wrap),
+   so both are equally wide. */
+.page__footer footer {
+  max-width: none;
+  margin-top: 0;
+  padding: 0;
+}
+
+/* Same height as the header: its 2.4rem row plus the padding. */
+.page__footer .site-footer {
+  min-height: calc(2.4rem + 1.5em);
+  padding: 0.75em 1em;
+}
+
+.site-footer::before,
+.site-footer::after {
+  display: none;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.5rem;
+  row-gap: 0.35rem;
+}
+
+.site-footer__social {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__social li {
+  margin: 0;
+}
+
+.page__footer .site-footer__social a {
+  color: var(--site-ink-soft);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.page__footer .site-footer__social a:hover {
+  color: var(--site-link);
+  text-decoration: none;
+}
+
+.page__footer .site-footer__social .fab {
+  color: inherit;
+}
+
+.site-footer__copyright {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  color: var(--site-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.page__footer .site-footer__copyright a {
+  color: var(--site-ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--site-line);
+  text-underline-offset: 0.15em;
+}
+
+.page__footer .site-footer__copyright a:hover {
+  color: var(--site-link);
+  text-decoration-color: currentColor;
+}
+
+.site-footer__top {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--site-fill);
+  color: var(--site-link);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.site-footer__top:hover {
+  background: var(--site-fill-strong);
+}
+
+.page__footer a:focus-visible,
+.site-footer__top:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+/* On tablets and phones the profiles become icons, so the credits have room
+   and "To the top" stays on the same line, at the right. */
+@media (max-width: 1000px) {
+  .site-footer__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .page__footer .site-footer__social a {
+    font-size: 1.15rem;
+  }
+}
+
+/* On phones the credits take their own line under the icons and the button. */
+@media (max-width: 600px) {
+  .page__footer .site-footer {
+    min-height: calc(2.4rem + 1.2em);
+    padding: 0.6em 1em;
+  }
+
+  .site-footer__copyright {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* Under a publication or a tool: a link back to the whole list. The theme
+   floats the text above it, so it must start below that, not beside it. */
+.section-nav {
+  clear: both;
+  margin: 2.5em 0 1em;
+  text-align: center;
+}
+
+.section-nav a {
+  color: var(--site-muted);
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.section-nav a:hover {
+  color: var(--site-link);
+  text-decoration: underline;
+}
+
+/* A little air between the lines of long headings. */
+.page__title {
+  line-height: 1.22;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+}
