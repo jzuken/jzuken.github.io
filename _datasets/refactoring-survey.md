@@ -1,5 +1,6 @@
 ---
 title: "Refactoring Usage Survey"
+seo_title: 'Refactoring Usage Survey: dataset of 1,183 developers'
 description: "Results of the largest survey on software refactoring with 1,183 users of IntelliJ-based IDEs."
 collection: datasets
 permalink: /datasets/refactoring-survey

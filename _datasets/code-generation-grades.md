@@ -1,5 +1,6 @@
 ---
 title: "Code Generation Human Grades"
+seo_title: 'Code Generation Human Grades: dataset'
 description: 'Outputs of code generation models and their quality grades given by human annotators.'
 collection: datasets
 permalink: /datasets/code-generation-grades

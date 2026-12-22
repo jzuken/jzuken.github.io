@@ -1,5 +1,6 @@
 ---
 title: "In-IDE Programming Courses: Learning Software Development in a Real-World Setting"
+description: 'What students think of programming courses that take place right in the IDE, and how to make this format better.'
 authors: '<i>Anastasiia Birillo, Ilya Vlasov, Katsiaryna Dzialets, Hieke Keuning, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

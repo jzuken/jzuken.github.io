@@ -1,5 +1,6 @@
 ---
 title: "IntelliJDeodorant"
+seo_title: 'IntelliJDeodorant: code smell detector for Java'
 description: 'An IntelliJ IDEA plugin that detects code smells in Java code and recommends appropriate refactorings to resolve them.'
 collection: tools
 permalink: /tools/intellij-deodorant

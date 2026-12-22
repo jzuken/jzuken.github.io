@@ -1,5 +1,6 @@
 ---
 title: "JuNE"
+seo_title: 'JuNE: dataset of Jupyter notebook execution logs'
 description: "A novel dataset of fine-grained execution logs for Jupyter notebooks: 100 hours of work and 9,207 cell executions."
 collection: datasets
 permalink: /datasets/june

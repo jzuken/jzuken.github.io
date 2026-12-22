@@ -1,5 +1,6 @@
 ---
 title: "RefactorInsight: Enhancing IDE Representation of Changes in Git with Refactorings Information"
+description: 'RefactorInsight, an IntelliJ IDEA plugin that finds refactorings in code changes and folds them in diffs, commits, and pull requests.'
 authors: '<i>Zarina Kurbatova, Vladimir Kovalenko, Ioana Savu, Bob Brockbernd, Dan Andreescu, Matei Anton, Roman Venediktov, Elena Tikhomirova, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

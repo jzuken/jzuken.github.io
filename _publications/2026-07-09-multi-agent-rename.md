@@ -1,5 +1,6 @@
 ---
 title: "CoRenameAgent: A Human-In-The-Loop, Multi-Agent Tool for Coordinated Rename Refactoring"
+description: 'CoRenameAgent, a multi-agent tool that finds and renames all related identifiers after a developer renames one of them.'
 authors: '<i>Abhiram Bellur, Mohammed Raihan Ullah, Fraol Batole, Mohit Kansara, Masaharu Morimoto, Kai Ishikawa, Haifeng Chen, Helena Klause, Yaroslav Zharov, Timofey Bryksin, Tien N. Nguyen, Hridesh Rajan, Nikolaos Tsantalis, and Danny Dig</i>'
 status: "published"
 collection: publications

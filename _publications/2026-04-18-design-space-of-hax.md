@@ -1,5 +1,6 @@
 ---
 title: "Developer Needs and Feasible Features for AI Assistants in IDEs"
+description: 'Interviews with 35 developers who use, stopped using, or never used AI in their IDE, on what they need from AI assistants.'
 authors: '<i>Agnia Sergeyuk, Ekaterina Koshchenko, Ilya Zakharov, Timofey Bryksin, and Maliheh Izadi</i>'
 status: "published"
 collection: publications

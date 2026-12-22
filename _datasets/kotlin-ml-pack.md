@@ -1,5 +1,6 @@
 ---
 title: "Kotlin ML Pack"
+seo_title: 'Kotlin ML Pack: datasets and benchmark for Kotlin'
 description: 'Datasets and a benchmark for training and evaluating language models on Kotlin code.'
 collection: datasets
 permalink: /datasets/kotlin-ml-pack

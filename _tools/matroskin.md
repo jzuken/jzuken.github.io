@@ -1,5 +1,6 @@
 ---
 title: "Matroskin"
+seo_title: 'Matroskin: large-scale analysis of Jupyter notebooks'
 description: 'A library for the large scale analysis of Jupyter notebooks.'
 collection: tools
 permalink: /tools/matroskin

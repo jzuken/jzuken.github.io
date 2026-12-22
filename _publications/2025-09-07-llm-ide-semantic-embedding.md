@@ -1,5 +1,6 @@
 ---
 title: "Together We Are Better: LLM, IDE and Semantic Embedding to Assist Move Method Refactoring"
+description: 'MM-Assist, an LLM-powered IntelliJ IDEA plugin that recommends Move Method refactorings, filters hallucinations, and applies them.'
 authors: '<i>Fraol Batole, Abhiram Bellur, Malinda Dilhara, Yaroslav Zharov, Timofey Bryksin, Kai Ishikawa, Haifeng Chen, Masaharu Morimoto, Motoura Shota, Takeo Hosomi, Tien N. Nguyen, Hridesh Rajan, Nikolaos Tsantalis, and Danny Dig</i>'
 status: "published"
 collection: publications

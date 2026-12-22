@@ -1,5 +1,6 @@
 ---
 title: "Hyperstyle"
+seo_title: 'Hyperstyle: code quality checker for students'
 description: "A tool for detecting code quality issues in the students' submissions on massive open online courses."
 collection: tools
 permalink: /tools/hyperstyle

@@ -1,5 +1,6 @@
 ---
 title: "CommitChronicle"
+seo_title: 'CommitChronicle: dataset of 10M+ commits'
 description: "A large-scale, diverse multilingual dataset for commit message generation and completion: more than 10 million carefully filtered commits."
 collection: datasets
 permalink: /datasets/commit-chronicle

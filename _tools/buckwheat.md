@@ -1,5 +1,6 @@
 ---
 title: "Buckwheat"
+seo_title: 'Buckwheat: multi-language tokenizer for source code'
 description: 'A multi-language tokenizer for extracting identifiers from source code.'
 collection: tools
 permalink: /tools/buckwheat

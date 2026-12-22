@@ -1,5 +1,6 @@
 ---
 title: "Rhubarb"
+seo_title: 'Rhubarb: clustering student programming solutions'
 description: "A tool for clustering similar MOOC solutions and selecting diverse examples."
 collection: tools
 permalink: /tools/rhubarb

@@ -1,5 +1,6 @@
 ---
 title: "DapStep"
+seo_title: 'DapStep: dataset of stack traces'
 description: "A dataset of stack traces and developer labels for assignee predictions."
 collection: datasets
 permalink: /datasets/dapstep

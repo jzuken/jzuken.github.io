@@ -1,5 +1,6 @@
 ---
 title: "Revizor"
+seo_title: 'Revizor: PyCharm plugin for frequent code changes'
 description: 'A plugin for PyCharm that takes the recurrent change patterns and highlights potential places for their application in the developer’s code editor.'
 collection: tools
 permalink: /tools/revizor

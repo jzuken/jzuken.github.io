@@ -1,5 +1,6 @@
 ---
 title: "On the Transferability of Pre-trained Language Models for Low-Resource Programming Languages"
+description: 'How the choice of programming languages for fine-tuning affects language models for code, studied on code summarization and search in Ruby.'
 authors: '<i>Fuxiang Chen, Fatemeh Fard, David Lo, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

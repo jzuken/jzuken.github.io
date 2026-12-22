@@ -1,5 +1,6 @@
 ---
 title: "Judging Adam: Studying the Performance of Optimization Methods on ML4SE Tasks"
+description: 'A comparison of optimizers for training deep learning models on source code, which shows that RAdam almost always performs well.'
 authors: '<i>Dmitry Pasechnyuk, Anton Prazdnichnykh, Mikhail Evtikhiev, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

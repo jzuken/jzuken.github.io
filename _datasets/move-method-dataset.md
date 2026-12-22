@@ -1,5 +1,6 @@
 ---
 title: "MoveMethodDataset"
+seo_title: 'MoveMethodDataset: Move Method refactorings'
 description: 'A dataset of Move Method refactorings for evaluating recommendation algorithms.'
 collection: datasets
 permalink: /datasets/move-method-dataset

@@ -1,5 +1,6 @@
 ---
 title: "Authorship Attribution of Source Code: A Language-Agnostic Approach and Applicability in Software Engineering"
+description: 'A language-agnostic approach to recognizing the author of source code, and why the accuracy of such models drops on realistic data.'
 authors: '<i>Egor Bogomolov, Vladimir Kovalenko, Yurii Rebryk, Alberto Bacchelli, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

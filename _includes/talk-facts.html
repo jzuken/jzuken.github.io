@@ -1,0 +1,11 @@
+{% comment %}
+  The facts of a talk as tags, in the style of publication-facts.html: on the
+  list of talks and on the talk's own page.
+  Parameters: item (the talk); date=true for its month and year (on its own
+  page, where there is no year above it).
+{% endcomment %}
+<div class="archive__item-facts">
+  {% if include.date %}<span>{{ include.item.date | date: "%B %Y" }}</span>{% endif %}
+  <span class="archive__item-venue"><b>{{ include.item.venue }}</b>{% if include.item.type %} ({{ include.item.type }}){% endif %}</span>
+  {% if include.item.location %}<span>{{ include.item.location }}</span>{% endif %}
+</div>

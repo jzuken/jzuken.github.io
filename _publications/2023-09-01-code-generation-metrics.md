@@ -1,5 +1,6 @@
 ---
 title: "Out of the BLEU: How Should We Assess Quality of the Code Generation Models?"
+description: 'A study of how well BLEU, CodeBLEU, ChrF, and other metrics of code generation agree with the assessments of human annotators.'
 authors: '<i>Mikhail Evtikhiev, Egor Bogomolov, Yaroslav Sokolov, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

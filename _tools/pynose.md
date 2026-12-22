@@ -1,5 +1,6 @@
 ---
 title: "PyNose"
+seo_title: 'PyNose: test smell detector for Python'
 description: 'A test smell detector for Python.'
 collection: tools
 permalink: /tools/pynose

@@ -1,5 +1,6 @@
 ---
 title: "Assessing Consensus of Developers' Views on Code Readability"
+description: 'A survey of 10 Java developers with similar experience, who mostly agree on how readable code is and which aspects affect it.'
 authors: '<i>Agnia Sergeyuk, Olga Lvova, Sergey Titov, Anastasiia Serova, Farid Bagirov, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

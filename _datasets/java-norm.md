@@ -1,5 +1,6 @@
 ---
 title: "Java-norm"
+seo_title: 'Java-norm: dataset of Java projects for ML on code'
 description: 'A dataset of open-source Java projects for training and evaluating models of code, with diverse validation and testing parts.'
 collection: datasets
 permalink: /datasets/java-norm

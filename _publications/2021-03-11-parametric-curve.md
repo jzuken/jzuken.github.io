@@ -1,5 +1,6 @@
 ---
 title: "Multi-Threshold Token-Based Code Clone Detection"
+description: 'A multi-threshold modification of token-based clone detection that finds more diverse clones without losing precision.'
 authors: '<i>Yaroslav Golubev, Viktor Poletansky, Nikita Povarov, and Timofey Bryksin</i>'
 collection: publications
 key: true

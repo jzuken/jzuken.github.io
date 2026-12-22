@@ -1,5 +1,6 @@
 ---
 title: "Hyperstyle: A Tool for Assessing the Code Quality of Solutions to Programming Assignments"
+description: 'Hyperstyle, a tool that checks the code quality of student solutions in Python, Java, Kotlin, and JavaScript.'
 authors: '<i>Anastasiia Birillo, Ilya Vlasov, Artyom Burylov, Vitalii Selishchev, Artyom Goncharov, Elena Tikhomirova, Nikolay Vyahhi, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

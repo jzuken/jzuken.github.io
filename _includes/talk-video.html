@@ -1,0 +1,8 @@
+{% comment %}
+  The YouTube video of a talk, played right on the page: on the list of talks
+  and on the talk's own page. The `video` of a talk is a usual YouTube link,
+  https://www.youtube.com/watch?v=...
+  Parameter: item (the talk).
+{% endcomment %}
+{%- assign talk_video_id = include.item.video | split: "v=" | last | split: "&" | first -%}
+<div class="talk-video fitvidsignore"><iframe src="https://www.youtube-nocookie.com/embed/{{ talk_video_id }}" title="Video: {{ include.item.title | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>

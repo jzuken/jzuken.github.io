@@ -1,5 +1,6 @@
 ---
 title: "EM-Assist"
+seo_title: 'EM-Assist: Extract Method refactoring with LLMs'
 description: 'An IntelliJ IDEA plugin that uses LLMs to suggest Extract Method refactorings and the IDE to safely apply them.'
 collection: tools
 permalink: /tools/em-assist

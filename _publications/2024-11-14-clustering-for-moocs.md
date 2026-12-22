@@ -1,5 +1,6 @@
 ---
 title: "Clustering MOOC Programming Solutions to Diversify Their Presentation to Students"
+description: 'Clustering student solutions to programming tasks in a MOOC to show students a more diverse set of solutions, with our tool Rhubarb.'
 authors: '<i>Elizaveta Artser, Anastasiia Birillo, Yaroslav Golubev, Maria Tigina, Hieke Keuning, Nikolay Vyahhi, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

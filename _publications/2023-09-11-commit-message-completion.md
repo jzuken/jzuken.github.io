@@ -1,5 +1,6 @@
 ---
 title: "From Commit Message Generation to History-Aware Commit Message Completion"
+description: 'Shifting from commit message generation to completion with the commit history as context, together with the CommitChronicle dataset.'
 authors: '<i>Aleksandra Eliseeva, Yaroslav Sokolov, Egor Bogomolov, Yaroslav Golubev, Danny Dig, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

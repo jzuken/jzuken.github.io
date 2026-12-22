@@ -1,5 +1,6 @@
 ---
 title: "Data-Based Code Synthesis in IntelliJ IDEA"
+description: 'An IntelliJ IDEA plugin for synthesizing Java code with Bayesian Sketch Learning, and the limitations of this approach in practice.'
 authors: '<i>Vladislav Tankov and Timofey Bryksin</i>'
 collection: publications
 permalink: /publications/2018-04-13-code-synthesis

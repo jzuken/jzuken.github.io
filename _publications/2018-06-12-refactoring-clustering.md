@@ -1,5 +1,6 @@
 ---
 title: "Automated Refactoring of Object-Oriented Code Using Clustering Ensembles"
+description: 'An approach to finding refactoring opportunities in object-oriented code with ensembles of clustering algorithms.'
 authors: '<i>Timofey Bryksin, Alexey Shpilman, and Daniel Kudenko</i>'
 collection: publications
 permalink: /publications/2018-06-12-refactoring-clustering

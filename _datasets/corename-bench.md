@@ -1,5 +1,6 @@
 ---
 title: "CoRenameBench"
+seo_title: 'CoRenameBench: benchmark for coordinated renaming'
 description: 'A benchmark for coordinated renaming, where one rename refactoring triggers others in related identifiers.'
 collection: datasets
 permalink: /datasets/corename-bench

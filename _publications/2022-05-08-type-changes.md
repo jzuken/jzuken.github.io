@@ -1,5 +1,6 @@
 ---
 title: "Inferring and Applying Type Changes"
+description: 'TC-Infer, a technique that learns the rules for type changes in Java from the history of open-source projects.'
 authors: '<i>Ameya Ketkar, Oleg Smirnov, Nikolaos Tsantalis, Danny Dig, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

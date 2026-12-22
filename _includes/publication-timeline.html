@@ -1,5 +1,6 @@
 {% comment %}
-  A list of publications by year: include it with publications=site.publications.
+  A list of publications by year: include it with publications=site.publications
+  (or site.talks for the talks).
   On desktop the year is written sideways in a column on the left, level with
   the middle of its first entry; when the year has several entries, it stays
   pinned while they are in view, on a thin line running along them. On phones
@@ -14,7 +15,7 @@
 <h3 class="publication-year"><span>{{ year.name }}</span></h3>
 <div class="publication-year-items">
 {% for post in year.items %}
-  {% include archive-single.html %}
+  {% if post.collection == 'talks' %}{% include archive-single-talk.html %}{% else %}{% include archive-single.html %}{% endif %}
 {% endfor %}
 </div>
 </section>

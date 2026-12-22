@@ -1,5 +1,6 @@
 ---
 title: "KInference"
+seo_title: 'KInference: ONNX models in pure Kotlin'
 description: 'A library that makes possible execution of complex ML models (written via ONNX) in vanilla Kotlin.'
 collection: tools
 permalink: /tools/kinference

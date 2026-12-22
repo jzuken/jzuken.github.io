@@ -1,5 +1,6 @@
 ---
 title: "CoRenameAgent"
+seo_title: 'CoRenameAgent: multi-agent plugin for renaming'
 description: 'A multi-agent IntelliJ IDEA plugin for coordinated renaming of related identifiers.'
 collection: tools
 permalink: /tools/corename-agent

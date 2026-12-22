@@ -30,21 +30,13 @@ layout: default
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
-        {% if page.video %}<p> {{ page.video }} </p>{% endif %}
-        {% if page.abstract %}<p> {{ page.abstract }} </p> {% endif %}
-
+        <div class="archive__item-row page__publication-facts">{% include talk-facts.html item=page date=true %}</div>
+        {% if page.video %}{% include talk-video.html item=page %}{% endif %}
+        {% if page.abstract %}<p>{{ page.abstract }}</p>{% endif %}
         </header>
       {% endunless %}
 
-      {% if page.share %}{% include social-share.html %}{% endif %}
-
-      {% include post_pagination.html %}
+      <nav class="section-nav" aria-label="All talks"><a href="{{ base_path }}/talks/">All talks</a></nav>
     </div>
 
     {% if site.comments.provider and page.comments %}

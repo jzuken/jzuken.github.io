@@ -1,5 +1,6 @@
 ---
 title: "Next-Generation Refactoring: Combining LLM Insights and IDE Capabilities for Extract Method"
+description: 'How EM-Assist combines LLMs with the IDE to recommend Extract Method refactorings that match what developers do in real projects.'
 authors: '<i>Dorin Pomian, Abhiram Bellur, Malinda Dilhara, Zarina Kurbatova, Egor Bogomolov, Timofey Bryksin, and Danny Dig</i>'
 status: "published"
 collection: publications

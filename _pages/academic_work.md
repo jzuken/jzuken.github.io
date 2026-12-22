@@ -1,7 +1,8 @@
 ---
 layout: archive
 title: "Academic work"
-description: "Includes participation in scientific conferences, program committees, journal reviews, as well as educational activities."
+seo_title: 'Academic work: conferences, reviewing, and teaching'
+description: 'Conferences and journals, program committees, keynotes, university courses, thesis advising, and awards of Timofey Bryksin.'
 permalink: /academic_work/
 author_profile: true
 ---

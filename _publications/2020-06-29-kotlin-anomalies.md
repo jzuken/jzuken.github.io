@@ -1,5 +1,6 @@
 ---
 title: "Using Large-Scale Anomaly Detection on Code to Improve Kotlin Compiler"
+description: 'Detecting unusual Kotlin code on a large scale, in both source code and bytecode, to find issues in the Kotlin compiler.'
 authors: '<i>Timofey Bryksin, Victor Petukhov, Ilya Alexin, Stanislav Prikhodko, Alexey Shpilman, Vladimir Kovalenko, and Nikita Povarov</i>'
 collection: publications
 permalink: /publications/2020-06-29-kotlin-anomalies

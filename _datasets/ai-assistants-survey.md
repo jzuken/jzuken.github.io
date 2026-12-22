@@ -1,5 +1,6 @@
 ---
 title: "AI Assistants Survey"
+seo_title: 'AI Assistants Survey: dataset of 481 developers'
 description: "Results of the survey of 481 developers aimed at how AI assistants are used, focusing on specific software development activities and stages."
 collection: datasets
 permalink: /datasets/ai-assistants-survey

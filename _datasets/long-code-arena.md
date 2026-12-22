@@ -1,5 +1,6 @@
 ---
 title: "Long Code Arena"
+seo_title: 'Long Code Arena: benchmarks for long-context models'
 description: "A suite of benchmarks for code-related tasks with large contexts, up to a whole code repository. It currently spans six different tasks and contains six datasets."
 collection: datasets
 permalink: /datasets/long-code-arena

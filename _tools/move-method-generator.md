@@ -1,5 +1,6 @@
 ---
 title: "MoveMethodGenerator"
+seo_title: 'MoveMethodGenerator: datasets for refactoring research'
 description: 'A tool for generating a dataset of potentially movable functions which can introduce a Feature Envy smell when moved.'
 collection: tools
 permalink: /tools/move-method-generator

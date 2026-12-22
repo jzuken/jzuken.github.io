@@ -1,5 +1,6 @@
 ---
 title: "AntiCopyPaster"
+seo_title: 'AntiCopyPaster: IntelliJ IDEA plugin for code duplicates'
 description: 'A plugin for IntelliJ IDEA that tracks the pasting of code inside the IDE and suggests appropriate Extract Method refactorings to combat the propagation of duplicates.'
 collection: tools
 permalink: /tools/anti-copy-paster

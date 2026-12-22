@@ -1,5 +1,6 @@
 ---
 title: "TaskTracker-tool: a Toolkit for Tracking of Code Snapshots and Activity Data During Solution of Programming Tasks"
+description: 'TaskTracker, a toolkit for collecting code snapshots and IDE activity of students, with a dataset of 148 participants.'
 authors: '<i>Elena Lyulina, Anastasiia Birillo, Vladimir Kovalenko, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

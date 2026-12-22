@@ -1,5 +1,6 @@
 ---
 title: "Kotless"
+seo_title: 'Kotless: serverless framework for Kotlin'
 description: 'Kotlin serverless framework that aims to reduce the routine of serverless deployment creation by generating it straight from the code of the application itself.'
 collection: tools
 permalink: /tools/kotless

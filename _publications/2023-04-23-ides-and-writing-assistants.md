@@ -1,5 +1,6 @@
 ---
 title: "What Writing Assistants Can Learn from Programming IDEs"
+description: 'What the creators of AI writing assistants can learn from IDEs, which have long helped programmers reduce their cognitive load.'
 authors: '<i>Sergey Titov, Agnia Sergeyuk, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

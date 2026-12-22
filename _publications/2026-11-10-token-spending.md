@@ -1,5 +1,6 @@
 ---
 title: "The AI Era's Lines of Code? A Case Study on What an Engineer's Token Spend Measures"
+description: 'A study of 404 engineers at JetBrains on what their spending on AI tokens shows, and why it does not measure their productivity.'
 authors: '<i>Shyam Agarwal, Olga Lvova, Agnia Sergeyuk, Anastasiia Serova, Timofey Bryksin, Thomas Zimmermann, and Bogdan Vasilescu</i>'
 status: "preprint"
 collection: publications

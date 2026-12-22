@@ -1,5 +1,6 @@
 ---
 title: "Evaluation of Contrastive Learning with Various Code Representations for Code Clone Detection"
+description: 'A comparison of contrastive learning algorithms and code representations for detecting code clones and plagiarism.'
 authors: '<i>Maksim Zubkov, Egor Spirin, Egor Bogomolov, and Timofey Bryksin</i>'
 status: "preprint"
 collection: publications

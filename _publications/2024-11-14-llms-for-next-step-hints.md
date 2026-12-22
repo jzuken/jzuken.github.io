@@ -1,5 +1,6 @@
 ---
 title: "One Step at a Time: Combining LLMs and Static Analysis to Generate Next-Step Hints for Programming Tasks"
+description: 'Combining LLMs with static analysis to generate next-step hints for students solving programming tasks.'
 authors: '<i>Anastasiia Birillo, Elizaveta Artser, Anna Potriasaeva, Ilya Vlasov, Katsiaryna Dzialets, Yaroslav Golubev, Igor Gerasimov, Hieke Keuning, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

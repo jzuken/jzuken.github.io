@@ -1,5 +1,6 @@
 ---
 title: "Debug Smarter, Not Harder: AI Agents for Error Resolution in Computational Notebooks"
+description: 'An AI agent that explores a computational notebook like a user would to fix its errors, integrated into JetBrains Datalore.'
 authors: '<i>Konstantin Grotov, Artem Borzilov, Maksim Krivobok, Timofey Bryksin, and Yaroslav Zharov</i>'
 status: "published"
 collection: publications

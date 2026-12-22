@@ -1,5 +1,6 @@
 ---
 title: "Lupa"
+seo_title: 'Lupa: large-scale analysis of programming languages'
 description: 'A framework for the large scale analysis of programming language usage.'
 collection: tools
 permalink: /tools/lupa

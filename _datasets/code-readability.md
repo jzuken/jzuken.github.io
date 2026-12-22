@@ -1,5 +1,6 @@
 ---
 title: "Code Readability"
+seo_title: 'Code Readability: dataset of AI-generated Java code'
 description: 'Human assessments of the readability of 120 AI-generated Java snippets.'
 collection: datasets
 permalink: /datasets/code-readability

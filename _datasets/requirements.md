@@ -1,5 +1,6 @@
 ---
 title: "requirements.txt Files"
+seo_title: 'requirements.txt Files: dataset of 7,132 Python projects'
 description: "A dataset of requirements.txt files for 7,132 Python projects, with their versions from 2011 to 2020."
 collection: datasets
 permalink: /datasets/requirements

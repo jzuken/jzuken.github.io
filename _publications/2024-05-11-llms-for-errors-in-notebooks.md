@@ -1,5 +1,6 @@
 ---
 title: "Untangling Knots: Leveraging LLM for Error Resolution in Computational Notebooks"
+description: 'An LLM-based agent for iteratively fixing errors in computational notebooks, and a dataset of notebooks with bugs.'
 authors: '<i>Konstantin Grotov, Sergey Titov, Yaroslav Zharov, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

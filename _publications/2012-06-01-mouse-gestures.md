@@ -1,5 +1,6 @@
 ---
 title: "Multistroke Mouse Gestures Recognition in QReal metaCASE Technology"
+description: 'Recognizing multistroke mouse gestures for quickly creating diagram elements in the QReal metaCASE system.'
 authors: '<i>Maria Osechkina, Yuri Litvinov, and Timofey Bryksin</i>'
 collection: publications
 permalink: /publications/2012-06-01-mouse-gestures

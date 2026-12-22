@@ -1,5 +1,6 @@
 ---
 title: "Topias"
+seo_title: 'Topias: plugin that shows frequently changed methods'
 description: 'An IntelliJ IDEA plugin for visualization of VCS changes frequency.'
 collection: tools
 permalink: /tools/topias

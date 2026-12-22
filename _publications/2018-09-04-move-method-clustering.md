@@ -1,5 +1,6 @@
 ---
 title: "Automatic Recommendation of Move Method Refactorings Using Clustering Ensembles"
+description: 'Recommending Move Method refactorings for object-oriented code by combining several algorithms into clustering ensembles.'
 authors: '<i>Timofey Bryksin, Evgenii Novozhilov, and Aleksei Shpilman</i>'
 collection: publications
 permalink: /publications/2018-09-04-move-method-clustering

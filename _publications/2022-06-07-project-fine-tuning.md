@@ -1,5 +1,6 @@
 ---
 title: "Assessing Project-Level Fine-Tuning of ML4SE Models"
+description: 'Fine-tuning models of code on the data from a specific project greatly improves their quality in the method name prediction task.'
 authors: '<i>Egor Bogomolov, Sergey Zhuravlev, Egor Spirin, and Timofey Bryksin</i>'
 status: "preprint"
 collection: publications

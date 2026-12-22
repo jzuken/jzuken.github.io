@@ -1,7 +1,8 @@
 ---
 layout: archive
 title: "Publications"
-description: "The full list of my publications: software engineering and AI research from JetBrains Research, as well as earlier work on visual modeling."
+seo_title: 'Publications on AI and software engineering'
+description: 'All papers by Timofey Bryksin and his colleagues from JetBrains Research: AI for coding, refactoring, IDEs, code quality, and programming education.'
 permalink: /publications/
 author_profile: true
 ---

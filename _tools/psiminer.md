@@ -1,5 +1,6 @@
 ---
 title: "PSIMiner"
+seo_title: 'PSIMiner: tool for mining syntax trees from code'
 description: 'A tool for processing PSI trees from IntelliJ IDEA and creating a labeled dataset from them.'
 collection: tools
 permalink: /tools/psiminer

@@ -1,5 +1,6 @@
 ---
 title: "Jupyter Notebooks"
+seo_title: 'Jupyter Notebooks: dataset of 847,881 notebooks'
 description: "A dataset of 847,881 properly-licensed Jupyter notebooks."
 collection: datasets
 permalink: /datasets/jupyter-notebooks

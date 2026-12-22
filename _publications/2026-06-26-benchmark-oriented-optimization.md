@@ -1,5 +1,6 @@
 ---
 title: "Don't Claim Benchmark-Oriented Optimization Improves General Coding Capability — Diverse Evaluation Is Required"
+description: 'Why higher scores on a few benchmarks like SWE-bench do not mean that a model is better at coding in general.'
 authors: '<i>Egor Shibaev, Vera Kudrevskaia, Timur Galimzyanov, Mikhail Evtikhiev, Ana Terna, Rastislav Rabatin, Timur Kudashev, Timofey Bryksin, Arina Puchkova, Patrik Bartak, Egor Bogomolov, and Sergey Titov</i>'
 status: "preprint"
 collection: publications

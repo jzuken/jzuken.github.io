@@ -1,5 +1,6 @@
 ---
 title: "Unprecedented Code Change Automation: The Fusion of LLMs and Transformation by Example"
+description: 'PyCraft, a tool that uses LLMs to generate variations of repeated code changes and automates these changes in Python projects.'
 authors: '<i>Malinda Dilhara, Abhiram Bellur, Danny Dig, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

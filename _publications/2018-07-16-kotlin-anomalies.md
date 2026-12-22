@@ -1,5 +1,6 @@
 ---
 title: "Detecting Anomalies in Kotlin Code"
+description: 'Our first results on detecting code anomalies in Kotlin, unusual code fragments that can help the developers of the language.'
 authors: '<i>Timofey Bryksin, Victor Petukhov, Kirill Smirenko, Nikita Povarov</i>'
 collection: publications
 permalink: /publications/2018-07-16-kotlin-anomalies

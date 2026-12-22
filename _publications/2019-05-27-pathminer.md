@@ -1,5 +1,6 @@
 ---
 title: "PathMiner: A Library for Mining of Path-Based Representations of Code"
+description: 'PathMiner, an open-source library for mining path-based representations of code for machine learning models.'
 authors: '<i>Vladimir Kovalenko, Egor Bogomolov, Timofey Bryksin, and Alberto Bacchelli</i>'
 status: "published"
 collection: publications

@@ -1,5 +1,6 @@
 ---
 title: "The Effect of Perceptual Load on Performance within IDE in People with ADHD Symptoms"
+description: 'How a visually noisy or clear IDE affects the performance of programmers with and without ADHD symptoms in coding and debugging.'
 authors: '<i>Vseslav Kasatskii, Agnia Serheyuk, Anastasiia Serova, Sergey Titov, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

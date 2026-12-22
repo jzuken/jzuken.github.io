@@ -1,5 +1,6 @@
 ---
 title: "Building Implicit Vector Representations of Individual Coding Style"
+description: 'Representing the individual coding style of developers as vectors, learned from the task of recognizing the author of code.'
 authors: '<i>Vladimir Kovalenko, Egor Bogomolov, Timofey Bryksin, and Alberto Bacchelli</i>'
 collection: publications
 permalink: /publications/2020-07-02-codestyle

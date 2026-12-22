@@ -1,7 +1,8 @@
 ---
 layout: archive
 title: "Datasets, benchmarks, & tools"
-description: "Datasets, benchmarks, & tools in software engineering research that I contributed to."
+seo_title: 'Datasets, benchmarks, & tools for software engineering'
+description: 'Open datasets, benchmarks, and tools from JetBrains Research, including Long Code Arena, Kotlin ML Pack, CommitChronicle, and plugins for JetBrains IDEs.'
 permalink: /datasets_and_tools/
 redirect_from:
   - /tools/
@@ -16,7 +17,7 @@ author_profile: true
 <div class="site-highlights site-highlights--three">
   <div class="site-highlight">{% include highlight-icon.html name="code" %}<span class="site-highlight__label">Benchmark / AI for Coding</span><span class="site-highlight__text"><a href="{{ base_path }}/datasets/long-code-arena">Long Code Arena</a>: six benchmarks for long-context code models</span></div>
   <div class="site-highlight">{% include highlight-icon.html name="scale" %}<span class="site-highlight__label">Datasets / Kotlin</span><span class="site-highlight__text"><a href="{{ base_path }}/datasets/kotlin-ml-pack">Kotlin ML Pack</a>: data and a benchmark for Kotlin language models</span></div>
-  <div class="site-highlight">{% include highlight-icon.html name="ide" %}<span class="site-highlight__label">Tool / IDE Data</span><span class="site-highlight__text"><a href="{{ base_path }}/tools/koala">KOALA</a>: a plugin for experiments and data collection in IDEs</span></div>
+  <div class="site-highlight">{% include highlight-icon.html name="ide" %}<span class="site-highlight__label">Tool / Refactoring</span><span class="site-highlight__text"><a href="{{ base_path }}/tools/refactorinsight">Refactor<wbr>Insight</a>: a plugin that shows refactorings in code changes</span></div>
 </div>
 
 <nav class="site-chips" aria-label="Sections">

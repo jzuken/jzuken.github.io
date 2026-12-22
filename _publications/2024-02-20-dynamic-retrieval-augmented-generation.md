@@ -1,5 +1,6 @@
 ---
 title: "Dynamic Retrieval-Augmented Generation"
+description: 'DRAG, an approach that injects compressed embeddings of retrieved entities into a language model to improve code generation.'
 authors: '<i>Anton Shapkin, Denis Litvinov, Yaroslav Zharov, Egor Bogomolov, Timur Galimzyanov, and Timofey Bryksin</i>'
 status: "preprint"
 collection: publications

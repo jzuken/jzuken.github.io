@@ -1,5 +1,6 @@
 ---
 title: "PyCraft"
+seo_title: 'PyCraft: automating code changes in Python with LLMs'
 description: 'A tool that combines LLMs with static and dynamic analysis to automate repeated code changes in Python.'
 collection: tools
 permalink: /tools/pycraft

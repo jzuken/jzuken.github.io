@@ -1,5 +1,6 @@
 ---
 title: "Reassessing Java Code Readability Models with a Human-Centered Approach"
+description: 'A study of how well Java code readability models agree with 390 programmers who assessed 120 AI-generated code snippets.'
 authors: '<i>Agnia Sergeyuk, Olga Lvova, Sergey Titov, Anastasiia Serova, Farid Bagirov, Evgeniia Kirillova, and Timofey Bryksin</i>'
 status: "published"
 collection: publications

@@ -1,5 +1,6 @@
 ---
 title: "SuperParser"
+seo_title: 'SuperParser: multi-language code parsing for ML'
 description: 'A tool for mining software repositories.'
 collection: tools
 permalink: /tools/super-parser

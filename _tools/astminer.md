@@ -1,5 +1,6 @@
 ---
 title: "ASTMiner"
+seo_title: 'ASTMiner: library for mining code representations'
 description: 'A library for mining of path-based representations of code and more.'
 collection: tools
 permalink: /tools/astminer

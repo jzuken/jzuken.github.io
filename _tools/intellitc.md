@@ -1,5 +1,6 @@
 ---
 title: "IntelliTC"
+seo_title: 'IntelliTC: type migration plugin for Java'
 description: 'A plugin for IntelliJ IDEA for carrying out type migration in Java.'
 collection: tools
 permalink: /tools/intellitc

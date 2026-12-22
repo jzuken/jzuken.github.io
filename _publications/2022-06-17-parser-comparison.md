@@ -1,5 +1,6 @@
 ---
 title: "Evaluating the Impact of Source Code Parsers on ML4SE Models"
+description: 'How the choice of a parser affects the quality of machine learning models of code, tested with eight parsers for Java.'
 authors: '<i>Ilya Utkin, Egor Spirin, Egor Bogomolov, and Timofey Bryksin</i>'
 status: "preprint"
 collection: publications

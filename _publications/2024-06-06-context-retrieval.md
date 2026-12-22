@@ -1,5 +1,6 @@
 ---
 title: "On The Importance of Reasoning for Context Retrieval in Repository-Level Code Editing"
+description: 'How reasoning helps language models collect the context they need when editing code on the level of an entire repository.'
 authors: '<i>Alexander Kovrigin, Aleksandra Eliseeva, Yaroslav Zharov, and Timofey Bryksin</i>'
 status: "preprint"
 collection: publications

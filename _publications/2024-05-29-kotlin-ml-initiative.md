@@ -1,5 +1,6 @@
 ---
 title: "Kotlin ML Pack: Technical Report"
+description: 'Three open datasets of Kotlin code, models fine-tuned on them, and the HumanEval benchmark rewritten into Kotlin by human experts.'
 authors: '<i>Sergey Titov, Mikhail Evtikhiev, Anton Shapkin, Oleg Smirnov, Sergei Boytsov, Sergei Boytsov, Dariia Karaeva, Maksim Sheptyakov, Mikhail Arkhipov, Timofey Bryksin, and Egor Bogomolov</i>'
 status: "preprint"
 collection: publications

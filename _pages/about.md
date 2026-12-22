@@ -1,6 +1,8 @@
 ---
 permalink: /
 title: "About me"
+seo_title: 'Timofey Bryksin — AI and software engineering research'
+description: 'Personal website of Timofey Bryksin, Head of JetBrains Research: publications, datasets, tools, and talks on AI for software engineering.'
 author_profile: true
 redirect_from:
 - /about/

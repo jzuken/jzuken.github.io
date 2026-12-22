@@ -1,5 +1,6 @@
 ---
 title: "RefactorInsight"
+seo_title: 'RefactorInsight: refactorings in code changes'
 description: 'A plugin for IntelliJ IDEA that enhances the representation of code changes with refactoring information in Java and Kotlin projects.'
 collection: tools
 permalink: /tools/refactorinsight

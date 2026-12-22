@@ -1,5 +1,6 @@
 ---
 title: "QReal:Robots, an Environment for Teaching Computer Science and Robotics in Schools"
+description: 'QReal:Robots, a visual environment for programming Lego Mindstorms NXT and TRIK robots when teaching computer science in schools.'
 authors: '<i>Andrey Terekhov, Yurii Litvinov, and Timofey Bryksin</i>'
 collection: publications
 permalink: /publications/2013-10-26-qreal-robots

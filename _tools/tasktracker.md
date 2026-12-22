@@ -1,5 +1,6 @@
 ---
 title: "TaskTracker"
+seo_title: 'TaskTracker: IDE plugin for tracking student code'
 description: 'An IntelliJ-based IDE plugin for tracking code changes while solving programming problems.'
 collection: tools
 permalink: /tools/tasktracker

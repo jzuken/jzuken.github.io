@@ -1,5 +1,6 @@
 ---
 title: "Jupyter Errors"
+seo_title: 'Jupyter Errors: dataset of notebooks with bugs'
 description: 'A dataset of Jupyter notebooks that contain errors, for research on fixing bugs in notebooks.'
 collection: datasets
 permalink: /datasets/jupyter-errors

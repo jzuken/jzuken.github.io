@@ -1,5 +1,6 @@
 ---
 title: "IntelliTC: Automating Type Changes in IntelliJ IDEA"
+description: 'IntelliTC, an IntelliJ IDEA plugin that changes types in Java code and updates all the code that depends on them.'
 authors: '<i>Oleg Smirnov, Ameya Ketkar, Timofey Bryksin, Nikolaos Tsantalis, and Danny Dig</i>'
 status: "published"
 collection: publications

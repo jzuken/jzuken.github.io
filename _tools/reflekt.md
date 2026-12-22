@@ -1,5 +1,6 @@
 ---
 title: "Reflekt"
+seo_title: 'Reflekt: compile-time reflection for Kotlin'
 description: 'A plugin for Kotlin compiler for compile-time reflection.'
 collection: tools
 permalink: /tools/reflekt

@@ -1,5 +1,6 @@
 ---
 title: "Jupyter Logs Tooling"
+seo_title: 'Jupyter Logs Tooling: tracking changes in notebooks'
 description: "A toolset for collecting code changes in Jupyter notebooks during development time and viewing them later."
 collection: tools
 permalink: /tools/jupyter-tooling

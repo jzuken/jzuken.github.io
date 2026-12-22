@@ -1,5 +1,6 @@
 ---
 title: "Evaluation of Move Method Refactorings Recommendation Algorithms: Are We Doing It Right?"
+description: 'An overview of how algorithms for recommending Move Method refactorings are evaluated, and a tool for generating large synthetic datasets.'
 authors: '<i>Evgenii Novozhilov, Ivan Veselov, Mikhail Pravilov, and Timofey Bryksin</i>'
 collection: publications
 permalink: /publications/2019-05-28-move-method-evolution

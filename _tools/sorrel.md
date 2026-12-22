@@ -1,5 +1,6 @@
 ---
 title: "Sorrel"
+seo_title: 'Sorrel: IntelliJ IDEA plugin for managing licenses'
 description: 'A plugin for IntelliJ IDEA for managing licenses and detecting license incompatibilities.'
 collection: tools
 permalink: /tools/sorrel

@@ -607,6 +607,65 @@ a.site-highlight.site-highlight--stat:hover {
   }
 }
 
+/* Talks: the video on the left and the beginning of the abstract next to it,
+   as tall as the video; the whole abstract is on the talk's own page.
+   On phones the abstract goes under the video. */
+.talk-video {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius);
+  background: var(--site-tint);
+}
+
+.talk-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.archive__item-title:has(+ .talk-facts) {
+  margin-bottom: 0;
+}
+
+.archive__item-row.talk-facts {
+  margin: 0.45rem 0 0.75rem;
+}
+
+.talk-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.6rem 1.1rem;
+  align-items: start;
+}
+
+.archive__item .talk-abstract {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--site-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+}
+
+@media (max-width: 600px) {
+  .talk-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive__item .talk-abstract {
+    -webkit-line-clamp: 4;
+  }
+}
+
+/* A talk's own page: the video over the whole column. */
+.page .talk-video {
+  margin-bottom: 1.3rem;
+}
+
 /* Key papers in the publication list (key: true in the front matter):
    no frame, just a band of color behind the entry and a star after the
    title. The text stays in line with all other entries; the band

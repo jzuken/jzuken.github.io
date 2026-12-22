@@ -1,5 +1,6 @@
 ---
 title: "Sosed"
+seo_title: 'Sosed: tool for finding similar software projects'
 description: 'A tool for discovering similar software projects.'
 collection: tools
 permalink: /tools/sosed

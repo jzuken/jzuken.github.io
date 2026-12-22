@@ -1,5 +1,6 @@
 ---
 title: "Kotlin Anomalies"
+seo_title: 'Kotlin Anomalies: dataset of Kotlin code'
 description: 'A dataset of open-source Kotlin code from GitHub used for detecting code anomalies and improving the Kotlin compiler.'
 collection: datasets
 permalink: /datasets/kotlin-anomalies

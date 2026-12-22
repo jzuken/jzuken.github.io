@@ -1,5 +1,6 @@
 ---
 title: "Extract Method Corpus"
+seo_title: 'Extract Method Corpus: 1,752 real refactorings'
 description: 'A corpus of 1,752 real-world Extract Method refactorings from open-source Java projects.'
 collection: datasets
 permalink: /datasets/extract-method-corpus
