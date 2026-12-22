@@ -10,6 +10,7 @@ venue: "<b>Information and Software Technology</b>"
 paperurl: "https://doi.org/10.1016/j.infsof.2024.107610"
 pdf: 'https://arxiv.org/abs/2406.07765'
 data: 'https://zenodo.org/records/13991547'
+slides: 'https://docs.google.com/presentation/d/1PHEhZITo9gJYetDbie2TYQ2HZpE-xnTRQryeeLngrgA'
 counter_id: 'J3'
 level: 'Q1'
 j1: 'true'

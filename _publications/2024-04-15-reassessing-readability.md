@@ -8,6 +8,7 @@ date: 2024-04-15
 venue: "the proceedings of <b>ICPC'24</b>"
 level: 'A'
 pdf: 'https://arxiv.org/abs/2401.14936'
+code: 'https://zenodo.org/records/10550937'
 paperurl: 'https://doi.org/10.1145/3643916.3644435'
 counter_id: 'C52'
 data: 'https://zenodo.org/records/10550937'

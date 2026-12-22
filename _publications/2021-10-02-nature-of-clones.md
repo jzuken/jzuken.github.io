@@ -7,6 +7,7 @@ permalink: /publications/2021-10-02-nature-of-clones
 date: 2021-10-02
 venue: "the proceedings of <b>IWSC'21</b>"
 pdf: 'https://arxiv.org/abs/2107.04712'
+slides: 'https://docs.google.com/presentation/d/1Oh5B6Z4oOsUorCoM75LyniX5HL9Qhatv05Lq8mvFLKg'
 paperurl: 'https://doi.org/10.1109/IWSC53727.2021.00010'
 counter_id: 'C27'
 level: 'Workshop'

@@ -7,7 +7,9 @@ permalink: /publications/2021-08-23-code-change-embeddings
 date: 2021-08-23
 venue: "the proceedings of <b>MaLTeSQuE'21</b>"
 pdf: 'https://arxiv.org/abs/2106.02087'
+code: 'https://zenodo.org/record/5082684'
 data: 'https://zenodo.org/record/5082684'
+slides: 'https://docs.google.com/presentation/d/17WZ0uoORJEy9qG3BmvA1lb0D5JeQN-vwRX01x0TOE_w'
 paperurl: 'https://doi.org/10.1145/3472674.3473979'
 counter_id: 'C23'
 level: 'Workshop'

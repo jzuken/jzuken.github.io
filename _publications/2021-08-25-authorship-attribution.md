@@ -8,7 +8,7 @@ permalink: /publications/2021-08-25-authorship-attribution
 date: 2021-08-25
 venue: "the proceedings of <b>ESEC/FSE'21</b>"
 pdf: 'https://arxiv.org/abs/2001.11593'
-data: 'https://github.com/JetBrains-Research/authorship-detection'
+code: 'https://github.com/JetBrains-Research/authorship-detection'
 paperurl: 'https://doi.org/10.1145/3468264.3468606'
 counter_id: 'C24'
 level: 'A*'
