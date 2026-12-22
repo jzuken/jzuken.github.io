@@ -3,6 +3,7 @@ title: "One Thousand and One Stories: A Large-Scale Survey of Software Refactori
 authors: '<i>Yaroslav Golubev, Zarina Kurbatova, Eman Abdullah AlOmar, Timofey Bryksin, and Mohamed Wiem Mkaouer</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2021-08-25-refactoring-survey
 date: 2021-08-25
 venue: "the proceedings of <b>ESEC/FSE'21</b>"

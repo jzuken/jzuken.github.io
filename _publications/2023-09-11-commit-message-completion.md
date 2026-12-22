@@ -3,6 +3,7 @@ title: "From Commit Message Generation to History-Aware Commit Message Completio
 authors: '<i>Aleksandra Eliseeva, Yaroslav Sokolov, Egor Bogomolov, Yaroslav Golubev, Danny Dig, and Timofey Bryksin</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2023-09-11-commit-message-completion
 date: 2023-09-11
 venue: "the proceedings of <b>ASE'23</b>"

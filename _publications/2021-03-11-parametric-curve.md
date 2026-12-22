@@ -2,6 +2,7 @@
 title: "Multi-Threshold Token-Based Code Clone Detection"
 authors: '<i>Yaroslav Golubev, Viktor Poletansky, Nikita Povarov, and Timofey Bryksin</i>'
 collection: publications
+key: true
 permalink: /publications/2021-03-11-parametric-curve
 date: 2021-03-11
 venue: "the proceedings of <b>SANER'21</b>"

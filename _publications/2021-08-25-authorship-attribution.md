@@ -3,6 +3,7 @@ title: "Authorship Attribution of Source Code: A Language-Agnostic Approach and 
 authors: '<i>Egor Bogomolov, Vladimir Kovalenko, Yurii Rebryk, Alberto Bacchelli, and Timofey Bryksin</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2021-08-25-authorship-attribution
 date: 2021-08-25
 venue: "the proceedings of <b>ESEC/FSE'21</b>"

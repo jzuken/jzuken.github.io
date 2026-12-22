@@ -3,6 +3,7 @@ title: "PathMiner: A Library for Mining of Path-Based Representations of Code"
 authors: '<i>Vladimir Kovalenko, Egor Bogomolov, Timofey Bryksin, and Alberto Bacchelli</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2019-05-27-pathminer
 date: 2019-05-27
 venue: "the proceedings of <b>MSR'19</b>"

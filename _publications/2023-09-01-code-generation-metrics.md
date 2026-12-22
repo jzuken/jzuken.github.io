@@ -3,6 +3,7 @@ title: "Out of the BLEU: How Should We Assess Quality of the Code Generation Mod
 authors: '<i>Mikhail Evtikhiev, Egor Bogomolov, Yaroslav Sokolov, and Timofey Bryksin</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2023-09-01-code-generation-metrics
 date: 2023-09-01
 venue: "<b>Journal of Systems and Software</b>"

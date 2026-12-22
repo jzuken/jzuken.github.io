@@ -3,6 +3,7 @@ title: "Hyperstyle: A Tool for Assessing the Code Quality of Solutions to Progra
 authors: '<i>Anastasiia Birillo, Ilya Vlasov, Artyom Burylov, Vitalii Selishchev, Artyom Goncharov, Elena Tikhomirova, Nikolay Vyahhi, and Timofey Bryksin</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2022-03-02-hyperstyle
 date: 2022-03-02
 venue: "the proceedings of <b>SIGCSE'22</b>"

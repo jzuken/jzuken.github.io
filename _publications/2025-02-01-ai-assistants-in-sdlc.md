@@ -3,6 +3,7 @@ title: "Using AI-Based Coding Assistants in Practice: State of Affairs, Percepti
 authors: '<i>Agnia Sergeyuk, Yaroslav Golubev, Timofey Bryksin, and Iftekhar Ahmed</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2025-02-01-ai-assistants-in-sdlc
 date: 2025-02-01
 venue: "<b>Information and Software Technology</b>"

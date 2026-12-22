@@ -3,6 +3,7 @@ title: "Next-Generation Refactoring: Combining LLM Insights and IDE Capabilities
 authors: '<i>Dorin Pomian, Abhiram Bellur, Malinda Dilhara, Zarina Kurbatova, Egor Bogomolov, Timofey Bryksin, and Danny Dig</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2024-10-06-llms-for-extract-method
 date: 2024-10-06
 venue: "proceedings of <b>ICSME'24</b>"

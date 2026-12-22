@@ -3,6 +3,7 @@ title: "Unprecedented Code Change Automation: The Fusion of LLMs and Transformat
 authors: '<i>Malinda Dilhara, Abhiram Bellur, Danny Dig, and Timofey Bryksin</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2024-07-15-llms-for-code-changes
 date: 2024-07-15
 venue: "the proceedings of <b>FSE'24</b>"

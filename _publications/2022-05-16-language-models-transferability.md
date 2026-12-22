@@ -3,6 +3,7 @@ title: "On the Transferability of Pre-trained Language Models for Low-Resource P
 authors: '<i>Fuxiang Chen, Fatemeh Fard, David Lo, and Timofey Bryksin</i>'
 status: "published"
 collection: publications
+key: true
 permalink: /publications/2022-05-16-language-models-transferability
 date: 2022-05-16
 venue: "the proceedings of <b>ICPC'22</b>"
