@@ -65,6 +65,84 @@
   background: var(--site-fill-strong);
 }
 
+/* A list by year: the years in their own column, the entries wrapping next to them. */
+.site-timeline {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.45rem 1.1rem;
+  margin: 0 0 1.3em;
+}
+
+/* A span of years is written in three short lines (2017 / – / 2018),
+   so it is no wider than a single year. */
+.site-timeline dt {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Keep the three lines of a span tight, so it reads as one label: the dash
+   gets almost no height of its own. The padding keeps the first year level
+   with the first line of the entry. */
+.site-timeline dt:has(.site-timeline__dash) {
+  padding: 0.22em 0 0.3em;
+  line-height: 1.05;
+}
+
+.site-timeline__dash {
+  display: block;
+  position: relative;
+  top: -0.06em;
+  line-height: 0.7;
+}
+
+.site-timeline dd {
+  margin: 0;
+  font-size: 1em;
+}
+
+.site-timeline ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-timeline li {
+  margin: 0 0 0.3em;
+}
+
+.site-timeline li:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .site-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1rem;
+  }
+
+  .site-timeline dt {
+    text-align: left;
+  }
+
+  /* One column on phones: a span of years fits on one line again. */
+  .site-timeline__dash {
+    display: inline;
+    position: static;
+    line-height: inherit;
+  }
+
+  .site-timeline dt:has(.site-timeline__dash) {
+    padding: 0;
+    line-height: inherit;
+  }
+
+  .site-timeline dd {
+    margin-bottom: 0.55rem;
+  }
+}
+
 /* A row of small highlight tiles at the top of a page. */
 .site-highlights {
   container: highlights / inline-size;
