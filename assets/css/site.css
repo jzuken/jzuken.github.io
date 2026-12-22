@@ -737,6 +737,11 @@ a.site-highlight.site-highlight--stat:hover {
   stroke-width: 1.65;
 }
 
+/* The short name of a section is for phones only. */
+.site-header__nav-short {
+  display: none;
+}
+
 .site-header__nav a:hover {
   color: var(--site-link);
 }
@@ -811,8 +816,17 @@ html {
     height: 2rem;
   }
 
-  .site-header__nav-icon {
+  .site-header__nav-icon,
+  .site-header__nav-full {
     display: none;
+  }
+
+  .site-header__nav-short {
+    display: inline;
+  }
+
+  .site-header__nav a {
+    font-size: clamp(0.78rem, 3.7vw, 0.9rem);
   }
 }
 

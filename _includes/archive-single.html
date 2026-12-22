@@ -93,7 +93,7 @@
           {% if post.award and post.award != "" %}
           <p class="archive__item-award"><span class="site-award"><b>{{ post.award }}</b></span></p>
           {% endif %}
-        {% elsif post.collection == 'tools' %}
+        {% elsif post.collection == 'tools' or post.collection == 'datasets' %}
 
           {% if post.tag %}
           <p class="archive__item-meta">{{ post.tag }}</p>

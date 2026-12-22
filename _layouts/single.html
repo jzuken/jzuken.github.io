@@ -112,11 +112,13 @@ layout: default
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
-      {% comment %} Publications and tools need no sharing buttons and no previous / next, only a link back to the whole list. {% endcomment %}
+      {% comment %} Publications, datasets, and tools need no sharing buttons and no previous / next, only a link back to the whole list. {% endcomment %}
       {% if is_publication %}
       <nav class="section-nav" aria-label="All publications"><a href="{{ base_path }}/publications/">All publications</a></nav>
+      {% elsif page.collection == 'datasets' %}
+      <nav class="section-nav" aria-label="All datasets & benchmarks"><a href="{{ base_path }}/datasets_and_tools/#datasets">All datasets & benchmarks</a></nav>
       {% elsif page.collection == 'tools' %}
-      <nav class="section-nav" aria-label="All tools"><a href="{{ base_path }}/tools/">All tools</a></nav>
+      <nav class="section-nav" aria-label="All tools"><a href="{{ base_path }}/datasets_and_tools/#tools">All tools</a></nav>
       {% else %}
       {% if page.share %}{% include social-share.html %}{% endif %}
 

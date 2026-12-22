@@ -1,5 +1,6 @@
 ---
 title: "KInference"
+description: 'A library that makes possible execution of complex ML models (written via ONNX) in vanilla Kotlin.'
 collection: tools
 permalink: /tools/kinference
 tool: 'https://github.com/JetBrains-Research/kinference'

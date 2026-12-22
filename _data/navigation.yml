@@ -4,11 +4,12 @@ main:
     url: /publications/
     icon: papers
 
-  - title: "Tools"
-    url: /tools/
+  - title: "Datasets & Tools"
+    url: /datasets_and_tools/
     icon: code
 
   - title: "Academic work"
+    short: "Academic"  # on phones, to keep the menu on one line
     url: /academic_work/
     icon: teaching
 
