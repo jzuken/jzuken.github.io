@@ -16,10 +16,7 @@ author_profile: true
 <div class="site-highlights site-highlights--three">
   <div class="site-highlight">{% include highlight-icon.html name="code" %}<span class="site-highlight__label">Benchmark / AI for Coding</span><span class="site-highlight__text"><a href="{{ base_path }}/datasets/long-code-arena">Long Code Arena</a>: six benchmarks for long-context code models</span></div>
   <div class="site-highlight">{% include highlight-icon.html name="scale" %}<span class="site-highlight__label">Datasets / Kotlin</span><span class="site-highlight__text"><a href="{{ base_path }}/datasets/kotlin-ml-pack">Kotlin ML Pack</a>: data and a benchmark for Kotlin language models</span></div>
-  <div class="site-highlight">{% include highlight-icon.html name="papers" %}<span class="site-highlight__label">Dataset / Commits</span><span class="site-highlight__text"><a href="{{ base_path }}/datasets/commit-chronicle">Commit<wbr>Chronicle</a>: 10M+ carefully filtered multilingual commits</span></div>
-  <div class="site-highlight">{% include highlight-icon.html name="visualization" %}<span class="site-highlight__label">Dataset / Survey</span><span class="site-highlight__text"><a href="{{ base_path }}/datasets/ai-assistants-survey">AI Assistants Survey</a>: 481 developers on how they use AI for coding</span></div>
-  <div class="site-highlight">{% include highlight-icon.html name="ide" %}<span class="site-highlight__label">Tool / Refactoring</span><span class="site-highlight__text"><a href="{{ base_path }}/tools/em-assist">EM-Assist</a>: an IDE plugin that extracts methods with LLMs</span></div>
-  <div class="site-highlight">{% include highlight-icon.html name="teaching" %}<span class="site-highlight__label">Tool / Education</span><span class="site-highlight__text"><a href="{{ base_path }}/tools/hyperstyle">Hyperstyle</a>: checks the code quality of student submissions</span></div>
+  <div class="site-highlight">{% include highlight-icon.html name="ide" %}<span class="site-highlight__label">Tool / IDE Data</span><span class="site-highlight__text"><a href="{{ base_path }}/tools/koala">KOALA</a>: a plugin for experiments and data collection in IDEs</span></div>
 </div>
 
 <nav class="site-chips" aria-label="Sections">
